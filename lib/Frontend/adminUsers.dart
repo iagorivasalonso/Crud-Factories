@@ -123,7 +123,10 @@ class _adminPageState extends State<adminPage> {
                       controller: verticalScroll,
                       scrollDirection: Axis.vertical,
                       child: _buildContent(),
-                    ))));
+                    )
+                )
+            )
+        );
   }
 
   Widget _buildContent() {
