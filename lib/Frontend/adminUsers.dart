@@ -113,7 +113,8 @@ class _adminPageState extends State<adminPage> {
             appBar: appBarAndroid(context, name: title),
             body: ScrollbarTheme(
                 data: ScrollbarThemeData(
-                    thumbColor: WidgetStatePropertyAll(Colors.grey.shade500)),
+                    thumbColor: WidgetStatePropertyAll(Colors.grey.shade500)
+                ),
                 child: Scrollbar(
                     controller: verticalScroll,
                     thumbVisibility: true,
