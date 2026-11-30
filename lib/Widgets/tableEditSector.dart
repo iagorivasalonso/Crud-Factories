@@ -18,29 +18,63 @@ class tableEditSector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+
+
     return ListView.builder(
         itemCount: sectors.length,
         itemBuilder: (context, index){
 
-          final screenWith = MediaQuery.of(context).size.width;
+          final width = MediaQuery.of(context).size.width;
+
+              final name = Text(sectors[index].name);
+
+              final actions = Row(
+                     mainAxisSize: MainAxisSize.min,
+                     children: [
+                       IconButton(
+                         icon: const Icon(Icons.edit, color: Colors.blue),
+                         constraints: const BoxConstraints(
+                           minWidth: 36,
+                           minHeight: 36,
+                         ),
+                         padding: EdgeInsets.zero,
+                         visualDensity: VisualDensity.compact,
+                         onPressed: () => onEdit(index),
+                       ),
+                       IconButton(
+                         icon: const Icon(Icons.delete, color: Colors.red),
+                         constraints: const BoxConstraints(
+                           minWidth: 36,
+                           minHeight: 36,
+                         ),
+                         padding: EdgeInsets.zero,
+                         visualDensity: VisualDensity.compact,
+                         onPressed: () => onDelete(index),
+                       ),
+                     ],
+              );
+
+              if(width<400)
+                 return Padding(
+                    padding:  EdgeInsets.symmetric(vertical: width < 176 ? 0 : 1),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                             name,
+                             if (width >= 176)
+                             Align(
+                                 alignment: Alignment.centerRight,
+                                 child: actions,
+                             )
+                        ],
+                    ),
+                 );
+
 
             return ListTile(
-                title: Text(sectors[index].name),
-                trailing: screenWith > 330.0
-                 ? Wrap(
-                    spacing: 4,
-                    children: [
-                       IconButton(
-                           icon: const Icon(Icons.edit, color: Colors.blue),
-                            onPressed: () => onEdit(index),
-                           ),
-                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
-                        onPressed: () => onDelete(index),
-                       )
-                    ],
-                )
-                : null,
+                title: name,
+                trailing: actions,
+
             );
         });
   }
