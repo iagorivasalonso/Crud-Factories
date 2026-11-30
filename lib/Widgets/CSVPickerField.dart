@@ -26,28 +26,44 @@ class CSVPickerField extends StatelessWidget {
     this.automatic = false,
   });
 
+
   @override
   Widget build(BuildContext context) {
+    
+    final width = MediaQuery.of(context).size.width;
+
+    final field = defaultTextfield(
+      context: context,
+      nameCamp: campName,
+      controllerCamp: controller ?? TextEditingController(text: value),
+      automatic: automatic,
+    );
+
+    final button = materialButton(
+      nameAction: actionName,
+      function: () async => await function(),
+    );
+
+
+    if (width < 400){
+          return Column(
+             crossAxisAlignment: CrossAxisAlignment.stretch,
+             children: [
+                field,
+                Align(
+                   alignment: Alignment.centerRight,
+                   child: button,
+                )
+             ],
+          );
+    }
+
     return Row(
       children: [
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(right: 3.0),
-            child: defaultTextfield(
-              context: context,
-              nameCamp: campName,
-              controllerCamp: controller ?? TextEditingController(text: value),
-              automatic: automatic,
-            ),
+          child: field
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 15.0),
-          child: materialButton(
-            nameAction: actionName,
-            function: () async => await function(),
-          ),
-        ),
+         button
       ],
     );
   }
