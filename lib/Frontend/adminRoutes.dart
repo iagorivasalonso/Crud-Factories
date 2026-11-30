@@ -100,47 +100,35 @@ class _AdminRoutesDialogState extends State<AdminRoutesDialog> {
         final routesDisplay = routesToShow.isEmpty
             ? defaultRoutes
             : routesToShow;
+
+        final screenWidth = MediaQuery.of(context).size.width;
+        final screenHeight = MediaQuery.of(context).size.height;
+
         return Dialog(
+          insetPadding: const EdgeInsets.all(8),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery
-                  .of(context)
-                  .size
-                  .height * 0.8,
-              maxWidth: 500,
-            ),
-            child: Column(
+          child: SizedBox(
+             width: screenWidth > 600 ? 500 : double.infinity,
+             height: screenHeight * (screenHeight > 600 ? 0.8 : 0.9),
+             child: Column(
               children: [
-                headDialog(title: S
-                    .of(context)
-                    .route_selector),
+                headDialog(title: S.of(context).route_selector),
                 const SizedBox(height: 10),
                 Padding(
-                  padding: const EdgeInsets.only(left: 30.0),
-                  child: SizedBox(
-                    width: 325,
-                    child: GenericRadioGroup<String>(
-                      items: [S
-                          .of(context)
-                          .csv, S
-                          .of(context)
-                          .sql
-                      ],
-                      camp: S
-                          .of(context)
-                          .select,
-                      selectedItem: selectedOption,
-                      label: (item) => item,
-                      onChanged: (value) {
-                        if (value != null) {
-                          setState(() {
-                            selectedOption = value;
-                          });
-                        }
-                      },
-                      direction: Axis.horizontal,
-                    ),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: GenericRadioGroup<String>(
+                    items: [S.of(context).csv, S.of(context).sql],
+                    camp: S.of(context).select,
+                    selectedItem: selectedOption,
+                    label: (item) => item,
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() {
+                          selectedOption = value;
+                        });
+                      }
+                    },
+                    direction: Axis.horizontal,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -158,14 +146,12 @@ class _AdminRoutesDialogState extends State<AdminRoutesDialog> {
                         }
 
                         return Padding(
-                          padding: const EdgeInsets.all(10),
+                          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
                           child: CSVPickerField(
                             index: index,
                             value: route.route,
                             campName: route.name,
-                            actionName: S
-                                .of(context)
-                                .examine,
+                            actionName: S.of(context).examine,
                             function: () => _pickFile(index, route),
                           ),
                         );
@@ -175,24 +161,26 @@ class _AdminRoutesDialogState extends State<AdminRoutesDialog> {
                 ),
                 const SizedBox(height: kIsWeb ? 40 : 10),
                 Padding(
-                  padding: const EdgeInsets.only(left: 150.0),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                  ),
                   child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-
-                      materialButton(
-                          nameAction: S
-                              .of(context)
-                              .import,
-                          function: _handleImport
-
+                      Flexible(
+                        child: materialButton(
+                          nameAction: S.of(context).import,
+                          function: _handleImport,
+                        ),
                       ),
-                      const SizedBox(width: 20),
-                      materialButton(
-                        nameAction: S
-                            .of(context)
-                            .cancel,
-                        function: () => Navigator.pop(context),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: materialButton(
+                          nameAction: S.of(context).cancel,
+                          function: () => Navigator.pop(context),
+                        ),
                       ),
                     ],
                   ),
@@ -269,6 +257,7 @@ class _AdminRoutesDialogState extends State<AdminRoutesDialog> {
       await RoutersStorage.saveRoutesPath(
          filePath
       );
+      if (!mounted) return;
     }
 
     setState(() {
