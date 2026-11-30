@@ -83,9 +83,7 @@ class _AdminRoutesDialogState extends State<AdminRoutesDialog> {
 
     return Consumer<RoutesProvider>(
       builder: (context, provider, _) {
-        final isSql = selectedOption == S
-            .of(context)
-            .sql;
+        final isSql = selectedOption == S.of(context).sql;
 
         final routes = isSql
             ? provider.routes
