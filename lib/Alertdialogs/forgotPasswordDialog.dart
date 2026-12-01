@@ -279,7 +279,8 @@ Future<bool?> forgotPassword(
                                                                textfieldPassword(
                                                                    nameCamp: S.of(context).password,
                                                                    controllerCamp: passwordController,
-                                                                   obscureText: !showPassword
+                                                                   obscureText: !showPassword,
+                                                                   context: context,
                                                                ),
 
                                                                genericCheckbox(
@@ -295,7 +296,8 @@ Future<bool?> forgotPassword(
                                                                textfieldPassword(
                                                                    nameCamp: S.of(context).verify_password,
                                                                    controllerCamp: confirmPasswordController,
-                                                                   obscureText: !showPassword
+                                                                   obscureText: !showPassword,
+                                                                   context: context,
                                                                ),
 
                                                                genericCheckbox(
