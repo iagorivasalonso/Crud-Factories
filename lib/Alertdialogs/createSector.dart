@@ -14,24 +14,29 @@ import 'package:provider/provider.dart';
 
 Future<Sector?> createSector(BuildContext  context, [Sector? sectorOld]) async {
 
-  final controllerSector = TextEditingController(
-    text: sectorOld?.name ?? '',
-  );
+    final controllerSector = TextEditingController(
+      text: sectorOld?.name ?? '',
+    );
 
-  final isEdit = sectorOld != null;
+    final isEdit = sectorOld != null;
 
-  String title = isEdit
-          ? S.of(context).edition_of_the_sector
-          : S.of(context).creation_of_the_sector;
+    String title = isEdit
+            ? S.of(context).edition_of_the_sector
+            : S.of(context).creation_of_the_sector;
 
-  String action = isEdit
-      ? S.of(context).save_sector
-      : S.of(context).create_sector;
-  Sector? sector;
+    String action = isEdit
+        ? S.of(context).save_sector
+        : S.of(context).create_sector;
+    Sector? sector;
     try{
       sector = await showDialog<Sector>(
           context: context,
           builder: (BuildContext dialogContext) {
+
+            final screenWidth = MediaQuery.of(dialogContext).size.width;
+            final screenHeight = MediaQuery.of(context).size.height;
+            print(screenHeight);
+            final horizontalPadding = screenWidth < 400 ? 15.0 : 35.0;
 
             Future<void> closeDialog() async {
               final hasChanges =
@@ -52,7 +57,9 @@ Future<Sector?> createSector(BuildContext  context, [Sector? sectorOld]) async {
                 }
               }
             }
-
+            if (screenHeight < 274) {
+              return const SizedBox.shrink();
+            }
             return PopScope(
               canPop: false,
               onPopInvokedWithResult:(didPop,result) async {
@@ -65,8 +72,9 @@ Future<Sector?> createSector(BuildContext  context, [Sector? sectorOld]) async {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      maxHeight: 240,
+                      maxHeight: 220,
                       maxWidth: 400,
+                      minWidth: 280,
                     ),
                     child: Column(
                       children: [
@@ -75,22 +83,19 @@ Future<Sector?> createSector(BuildContext  context, [Sector? sectorOld]) async {
                           onClose: closeDialog,
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top:20.0,left: 40.0),
+                          padding: EdgeInsets.only(top:20.0,left: horizontalPadding),
                           child: headView(
                               title: S.of(context).name_sector
                           ),
                         ),
                         Flexible(
                           flex:1,
-                          child: SizedBox(
-                            width: 350.0,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 35.0),
-                              child: defaultTextfield(
-                                context: context,
-                                nameCamp:"",
-                                controllerCamp: controllerSector,
-                              ),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                            child: defaultTextfield(
+                              context: context,
+                              nameCamp:"",
+                              controllerCamp: controllerSector,
                             ),
                           ),
                         ),
