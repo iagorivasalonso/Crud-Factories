@@ -91,12 +91,8 @@ class _createUserState extends State<createUser> {
     final isAdmin = currentSessionUser?.role == 'admin';
 
     final title = isEditing
-        ? S
-        .of(context)
-        .edit_user
-        : S
-        .of(context)
-        .new_user;
+        ? S.of(context).edit_user
+        : S.of(context).new_user;
 
     final action = isEditing
         ? S.of(context).update
@@ -105,6 +101,12 @@ class _createUserState extends State<createUser> {
     final action2 = isEditing
         ? S.of(context).undo
         : S.of(context).reboot;
+
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    if (screenWidth < 447) {
+      return const SizedBox.shrink();
+    }
 
     return Dialog(
       shape: RoundedRectangleBorder(
@@ -126,166 +128,149 @@ class _createUserState extends State<createUser> {
                 // Solo esto hace scroll
                 Flexible(
                   child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        defaultTextfield(
-                          nameCamp: S
-                              .of(context)
-                              .user,
-                          controllerCamp: controllers.username,
-                          context: context,
-                        ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Column(
+                        children: [
+                          defaultTextfield(
+                            nameCamp: S.of(context).user,
+                            controllerCamp: controllers.username,
+                            context: context,
+                          ),
 
-                        defaultTextfield(
-                          nameCamp: S
-                              .of(context)
-                              .mail,
-                          controllerCamp: controllers.mail!,
-                          context: context,
-                        ),
+                          defaultTextfield(
+                            nameCamp: S.of(context).mail,
+                            controllerCamp: controllers.mail!,
+                            context: context,
+                          ),
 
-                        if (isEditing)
+                          if (isEditing)
+                            genericCheckbox(
+                              text: S.of(context).change_password,
+                              value: changePassword,
+                              onChanged: (bool? value) {
+                                setState(() {
+                                  changePassword = value ?? false;
+                                });
+                              },
+                            ),
+
+                          if (!isEditing || changePassword)
+                            Column(
+                              children: [
+                                textfieldPassword(
+                                  nameCamp: S.of(context).password,
+                                  controllerCamp: controllers.password,
+                                  campEdit: true,
+                                  obscureText: !showPassword1,
+                                  context: context
+                                ),
+
+                                genericCheckbox(
+                                  text: S.of(context).show_password,
+                                  value: showPassword1,
+                                  onChanged: (bool? value) {
+                                    setState(() {
+                                      showPassword1 = value ?? false;
+                                    });
+                                  },
+                                ),
+
+                                textfieldPassword(
+                                  nameCamp: S.of(context).verify_password,
+                                  controllerCamp: controllers.passwordVerify!,
+                                  obscureText: !showPassword2,
+                                  context: context
+                                ),
+
+                                genericCheckbox(
+                                  text: S.of(context).show_password,
+                                  value: showPassword2,
+                                  onChanged: (bool? value) {
+                                    setState(() {
+                                      showPassword2 = value ?? false;
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
+
+                          if(isAdmin)
+                          Align(
+                            alignment: Alignment.topLeft,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 20),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: GenericDropdown<UserRole>(
+                                  items: UserRole.values,
+                                  camp: S.of(context).role,
+                                  selectedItem: selectedRol,
+                                  hint: S.of(context).administrator,
+                                  itemLabel: (rol) {
+                                    switch (rol) {
+                                      case UserRole.admin:
+                                        return S.of(context).administrator;
+                                      case UserRole.user:
+                                        return S.of(context).user;
+                                    }
+                                  },
+                                  onChanged: (role) {
+                                    setState(() {
+                                      selectedRol = role!;
+                                    });
+                                  },
+                                ),
+                              ),
+                            ),
+                          ),
+
                           genericCheckbox(
-                            text: S
-                                .of(context)
-                                .change_password,
-                            value: changePassword,
+                            text: S.of(context).active_user,
+                            value: userActive,
                             onChanged: (bool? value) {
                               setState(() {
-                                changePassword = value ?? false;
+                                userActive = value ?? false;
                               });
                             },
                           ),
 
-                        if (!isEditing || changePassword)
-                          Column(
-                            children: [
-                              textfieldPassword(
-                                nameCamp: S
-                                    .of(context)
-                                    .password,
-                                controllerCamp: controllers.password,
-                                campEdit: true,
-                                obscureText: !showPassword1,
-                              ),
+                          const SizedBox(height: 10),
 
-                              genericCheckbox(
-                                text: S
-                                    .of(context)
-                                    .show_password,
-                                value: showPassword1,
-                                onChanged: (bool? value) {
-                                  setState(() {
-                                    showPassword1 = value ?? false;
-                                  });
-                                },
-                              ),
-
-                              textfieldPassword(
-                                nameCamp: S
-                                    .of(context)
-                                    .verify_password,
-                                controllerCamp: controllers.passwordVerify!,
-                                obscureText: !showPassword2,
-                              ),
-
-                              genericCheckbox(
-                                text: S
-                                    .of(context)
-                                    .show_password,
-                                value: showPassword2,
-                                onChanged: (bool? value) {
-                                  setState(() {
-                                    showPassword2 = value ?? false;
-                                  });
-                                },
-                              ),
-                            ],
-                          ),
-
-                        if(isAdmin)
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 40.0),
-                            child: SizedBox(
-                              width: 300,
-                              child: GenericDropdown<UserRole>(
-                                items: UserRole.values,
-                                camp: S
-                                    .of(context)
-                                    .role,
-                                selectedItem: selectedRol,
-                                hint: S
-                                    .of(context)
-                                    .administrator,
-                                itemLabel: (rol) {
-                                  switch (rol) {
-                                    case UserRole.admin:
-                                      return S
-                                          .of(context)
-                                          .administrator;
-                                    case UserRole.user:
-                                      return S
-                                          .of(context)
-                                          .user;
-                                  }
-                                },
-                                onChanged: (role) {
-                                  setState(() {
-                                    selectedRol = role!;
-                                  });
-                                },
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        genericCheckbox(
-                          text: S
-                              .of(context)
-                              .active_user,
-                          value: userActive,
-                          onChanged: (bool? value) {
-                            setState(() {
-                              userActive = value ?? false;
-                            });
-                          },
-                        ),
-
-                        const SizedBox(height: 10),
-
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 15),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              materialButton(
-                                nameAction: action,
-                                function: () => _onSaveUser(
-                                     context,
-                                    editedUser,
-                                    controllers,
-                                    changePassword,
-                                    userActive
-                                ),
-                              ),
-                              const SizedBox(width: 20),
-                              materialButton(
-                                nameAction: action2,
-                                function: () {
-                                  setState(() {
-                                    _onResetUser(
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 15),
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 20,
+                              runSpacing: 10,
+                              children: [
+                                materialButton(
+                                  nameAction: action,
+                                  function: () => _onSaveUser(
+                                       context,
                                       editedUser,
                                       controllers,
-                                    );
-                                  });
-                                },
-                              ),
-                            ],
+                                      changePassword,
+                                      userActive
+                                  ),
+                                ),
+
+                                materialButton(
+                                  nameAction: action2,
+                                  function: () {
+                                    setState(() {
+                                      _onResetUser(
+                                        editedUser,
+                                        controllers,
+                                      );
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
