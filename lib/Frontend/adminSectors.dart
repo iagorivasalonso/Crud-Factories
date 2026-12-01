@@ -20,18 +20,24 @@ Future<void> adminSector(BuildContext context) async {
   return  showDialog(
     context: context,
     builder: (context) {
+
+      final screenWidth = MediaQuery.of(context).size.width;
+      final screenHeight = MediaQuery.of(context).size.height;
+
+      if (screenHeight < 170) {
+        return const SizedBox.shrink();
+      }
+
        return Dialog(
          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
-         child: ConstrainedBox(
-           constraints: BoxConstraints(
-             maxWidth: 400,
-             maxHeight: 350,
-           ),
+         child: SizedBox(
+           width: screenWidth > 600 ? 500 : double.infinity,
+           height: screenHeight * (screenWidth > 600 ? 0.78 : 0.88),
            child: Column(
-             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+             mainAxisAlignment: MainAxisAlignment.start,
              children: [
                headDialog(title: S.of(context).sector_management),
-               const SizedBox(height: 15.0),
+               const SizedBox(height: 25.0),
                Expanded(
                  child: Consumer<SectorProvider>(
                    builder: (context,providerSector,_){
@@ -39,7 +45,7 @@ Future<void> adminSector(BuildContext context) async {
                      if (providerSector.sectors.isEmpty) {
                        return Center(
                          child: Column(
-                           mainAxisAlignment: MainAxisAlignment.center,
+                           mainAxisAlignment: MainAxisAlignment.start,
                            children: [
                              const Icon(
                                FluentIcons.folder_open,
@@ -60,7 +66,7 @@ Future<void> adminSector(BuildContext context) async {
                        );
                      }
                      return Padding(
-                         padding: const EdgeInsets.only(left: 30.0, right: 30.0),
+                         padding: const EdgeInsets.only(left: 30.0, right: 30.0,bottom: 10.0),
                          child: tableEditSector(
                            sectors: providerSector.sectors,
                            onEdit: (index) => editSector(context, index),
@@ -72,27 +78,23 @@ Future<void> adminSector(BuildContext context) async {
                ),
                const SizedBox(height: 10),
                Padding(
-                 padding: const EdgeInsets.only(bottom: 30),
-                 child: Row(
-                   mainAxisAlignment: MainAxisAlignment.center,
-                   crossAxisAlignment: CrossAxisAlignment.center,
+                 padding: const EdgeInsets.only(bottom: 15.0),
+                 child: Wrap(
+                   alignment: WrapAlignment.center,
+                   spacing: 20,
+                   runSpacing: 10,
                    children: [
                      materialButton(
                        nameAction: S.of(context).create,
                        function: () => newSector(context),
                      ),
-                     const SizedBox(width: 20),
                      materialButton(
                        nameAction: S.of(context).close,
-                       function:  () {
-
-                         Navigator.of(context).pop(false);
-                       },
+                       function: () => Navigator.of(context).pop(false),
                      ),
                    ],
-                 ),
+                 )
                ),
-
              ],
            ),
          ),
