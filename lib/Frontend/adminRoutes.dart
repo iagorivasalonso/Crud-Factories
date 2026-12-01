@@ -102,6 +102,9 @@ class _AdminRoutesDialogState extends State<AdminRoutesDialog> {
         final screenWidth = MediaQuery.of(context).size.width;
         final screenHeight = MediaQuery.of(context).size.height;
 
+        if (screenHeight < 270) {
+          return const SizedBox.shrink();
+        }
         return Dialog(
           insetPadding: const EdgeInsets.all(8),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
