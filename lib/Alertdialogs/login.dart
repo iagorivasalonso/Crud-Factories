@@ -52,7 +52,8 @@ Future<void> LoginPage (BuildContext context) async {
                             textfieldPassword(
                                 nameCamp: S.of(context).password,
                                 controllerCamp: passwordController,
-                                obscureText: !showPassword
+                                obscureText: !showPassword,
+                                context: context
                             ),
 
                             genericCheckbox(
