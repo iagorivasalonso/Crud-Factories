@@ -316,6 +316,7 @@ class _SendMailState extends State<SendMail> {
                                 child: textfieldPassword(
                                   nameCamp: S.of(context).password,
                                   controllerCamp: controller.password,
+                                  context: context,
                                 ),
                               ),
                             ],

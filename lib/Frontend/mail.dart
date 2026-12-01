@@ -228,6 +228,7 @@ class _MailFormPageState extends State<MailFormPage> {
                 textfieldPassword(
                   nameCamp: S.of(context).verify_password,
                   controllerCamp: controllers.passwordVerify!,
+                  context: context,
                 ),
               ],
             ),
