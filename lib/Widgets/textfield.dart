@@ -3,7 +3,7 @@ import 'package:crud_factories/Backend/Providers/EditStateProvider.dart' show Ed
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Padding defaultTextfield({
+Widget defaultTextfield({
   required String nameCamp,
   String? campOld,
   required TextEditingController controllerCamp,
@@ -95,33 +95,34 @@ Padding defaultTextfield({
   }
 
 
-  return Padding(
-    padding: EdgeInsets.only(
-      left: width < 500 ? 10 : 35,
-      top: 20,
-      right: width < 500 ? 10 : 40,
-    ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        if(nameCamp.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(right: 10.0),
-          child: SizedBox(
-            width: 100,
-            child: Text(
-              nameCamp,
-            ),
-            ),
-          ),
+  return  LayoutBuilder(
+    builder: (context, constraints) {
+      final width = constraints.maxWidth;
 
-        Expanded(
-          child: field
+
+      return Padding(
+        padding: EdgeInsets.only(
+          left: width < 500 ? 10 : 35,
+          top: 20,
+          right: width < 500 ? 10 : 40,
         ),
-      ],
-    ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (nameCamp.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: SizedBox(
+                  width: 100,
+                  child: Text(nameCamp),
+                ),
+              ),
+            Expanded(child: field),
+          ],
+        ),
+      );
+    },
   );
-
 
 }
 
