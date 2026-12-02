@@ -34,7 +34,7 @@ Future<void> LoginPage (BuildContext context) async {
               final screenWidth = MediaQuery.of(context).size.width;
               final screenHeight = MediaQuery.of(context).size.height;
 
-              if (screenWidth < 445 || screenHeight < 345) {
+              if (screenWidth < 445 || screenHeight < 360) {
                 return const SizedBox.shrink();
               }
 
@@ -46,54 +46,58 @@ Future<void> LoginPage (BuildContext context) async {
                           maxHeight: 300
                       ),
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           headDialog(title: S.of(context).user_access),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                defaultTextfield(
-                                    nameCamp: S.of(context).user,
-                                    controllerCamp: usernameController,
-                                    context: context
-                                ),
-
-                                textfieldPassword(
-                                    nameCamp: S.of(context).password,
-                                    controllerCamp: passwordController,
-                                    obscureText: !showPassword,
-                                    context: context
-                                ),
-
-                                genericCheckbox(
-                                    text: S.of(context).show_password,
-                                    value: showPassword,
-                                    onChanged: (bool? value) {
-                                      setState(() {
-                                        showPassword = value ?? false;
-                                      });
-                                    }
-
-                                ),
-                                ForgotPasswordButton(
-                                  onPressed: () => forgot_password(context,  usernameController),
-                                  action: S.of(context).forgot_password,
-                                ),
-
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 35.0, top: 15.0,right: 40.0, bottom: 10.0),
-                                  child:  materialButton(
-                                    nameAction: S.of(context).login,
-                                    function: () => login_in(
-                                        context,
-                                        usernameController,
-                                        passwordController
+                          Flexible(
+                            child: SingleChildScrollView(
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Column(
+                                  children: [
+                                    defaultTextfield(
+                                        nameCamp: S.of(context).user,
+                                        controllerCamp: usernameController,
+                                        context: context
                                     ),
-                                  ),
-                                ),
 
-                              ],
+                                    textfieldPassword(
+                                        nameCamp: S.of(context).password,
+                                        controllerCamp: passwordController,
+                                        obscureText: !showPassword,
+                                        context: context
+                                    ),
+
+                                    genericCheckbox(
+                                        text: S.of(context).show_password,
+                                        value: showPassword,
+                                        onChanged: (bool? value) {
+                                          setState(() {
+                                            showPassword = value ?? false;
+                                          });
+                                        }
+
+                                    ),
+                                    ForgotPasswordButton(
+                                      onPressed: () => forgot_password(context,  usernameController),
+                                      action: S.of(context).forgot_password,
+                                    ),
+
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 35.0, top: 15.0,right: 40.0, bottom: 10.0),
+                                      child:  materialButton(
+                                        nameAction: S.of(context).login,
+                                        function: () => login_in(
+                                            context,
+                                            usernameController,
+                                            passwordController
+                                        ),
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ],
