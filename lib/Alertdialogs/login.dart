@@ -33,7 +33,7 @@ Future<void> LoginPage (BuildContext context) async {
 
               final screenWidth = MediaQuery.of(context).size.width;
               final screenHeight = MediaQuery.of(context).size.height;
-print(screenHeight);
+
               if (screenWidth < 445 || screenHeight < 345) {
                 return const SizedBox.shrink();
               }
