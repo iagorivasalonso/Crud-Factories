@@ -212,7 +212,7 @@ Future<bool?> forgotPassword(
                                            mainAxisSize: MainAxisSize.min,
                                            children: [
                                                headDialog(
-                                                   title: S.of(dialogContext).user_access
+                                                   title: S.of(dialogContext).user_recovery
                                                ),
                                                Flexible(
                                                    child: SingleChildScrollView(

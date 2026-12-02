@@ -767,6 +767,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "user_or_mail_invalid": MessageLookupByLibrary.simpleMessage(
       "El usuario o el correo electrónico no son correctos",
     ),
+    "user_recovery": MessageLookupByLibrary.simpleMessage(
+      "Recuperación de usuario",
+    ),
     "user_updated_successfully": MessageLookupByLibrary.simpleMessage(
       "usuario actualizado correctamente",
     ),

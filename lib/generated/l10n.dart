@@ -659,6 +659,16 @@ class S {
     );
   }
 
+  /// `Recuperación de usuario`
+  String get user_recovery {
+    return Intl.message(
+      'Recuperación de usuario',
+      name: 'user_recovery',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `El código de recuperación no es válido`
   String get invalid_recovery_code {
     return Intl.message(

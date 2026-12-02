@@ -90,6 +90,7 @@
   "inactive": "Inactivos",
   "show_password": "Mostrar contraseña",
   "change_password": "cambiar contraseña",
+  "user_recovery": "Recuperación de usuario",
   "invalid_recovery_code": "El código de recuperación no es válido",
   "complete_both_passwords": "Completa ambas contraseñas",
   "password_reset_success": "Contraseña restablecida correctamente",
