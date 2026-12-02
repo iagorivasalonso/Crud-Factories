@@ -103,8 +103,9 @@ class _createUserState extends State<createUser> {
         : S.of(context).reboot;
 
     final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
 
-    if (screenWidth < 447) {
+    if (screenWidth < 447.0 || screenHeight < 130.0) {
       return const SizedBox.shrink();
     }
 
