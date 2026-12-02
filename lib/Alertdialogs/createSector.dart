@@ -35,7 +35,7 @@ Future<Sector?> createSector(BuildContext  context, [Sector? sectorOld]) async {
 
             final screenWidth = MediaQuery.of(dialogContext).size.width;
             final screenHeight = MediaQuery.of(context).size.height;
-            print(screenHeight);
+
             final horizontalPadding = screenWidth < 400 ? 15.0 : 35.0;
 
             Future<void> closeDialog() async {
