@@ -188,109 +188,121 @@ Future<bool?> forgotPassword(
 
                    }
 
-                   return Dialog(
-                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(0)
-                       ),
-                       child: Stack(
-                           children: [
-                                ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                       maxWidth: 400,
-                                       minHeight: 90
-                                    ),
-                                    child: Column(
-                                       mainAxisSize: MainAxisSize.min,
-                                       children: [
-                                           headDialog(
-                                               title: S.of(dialogContext).user_access
-                                           ),
-                                           Flexible(
-                                               child: SingleChildScrollView(
-                                                   child: Padding(
-                                                       padding: const EdgeInsetsGeometry.all(15),
-                                                       child: Column(
-                                                           children: [
-                                                               if(currentStep == PasswordResetStep.request) ...[
-                                                                 
-                                                                 defaultTextfield(
-                                                                   nameCamp: S.of(dialogContext).user,
-                                                                   controllerCamp: usernameController,
-                                                                   context: dialogContext,
-                                                                 ),
 
-                                                                 defaultTextfield(
-                                                                   nameCamp: S.of(dialogContext).mail,
-                                                                   controllerCamp: mailController,
-                                                                   context: dialogContext,
-                                                                 ),
+                   return LayoutBuilder(
+                     builder: (context, constraints) {
 
-                                                                 const SizedBox(height: 20),
+                       if (constraints.maxWidth < 563 || constraints.maxHeight < 290) {
+                         return const SizedBox.shrink();
+                       }
 
-                                                                 Row(
-                                                                   mainAxisAlignment: MainAxisAlignment.center,
-                                                                   children: [
-                                                                     materialButton(
-                                                                         nameAction:  S.of(context).reset,
-                                                                         function: () => requestPass()
+                       return Dialog(
+                           shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadiusGeometry.circular(0)
+                           ),
+                           child: Stack(
+                               children: [
+                                    ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                           maxWidth: 400,
+                                           minHeight: 90,
+                                           maxHeight: 600
+                                        ),
+                                        child: Column(
+                                           mainAxisSize: MainAxisSize.min,
+                                           children: [
+                                               headDialog(
+                                                   title: S.of(dialogContext).user_access
+                                               ),
+                                               Flexible(
+                                                   child: SingleChildScrollView(
+                                                       child: Padding(
+                                                           padding: const EdgeInsetsGeometry.all(15),
+                                                           child: Column(
+                                                             mainAxisSize: MainAxisSize.min,
+                                                               children: [
+                                                                   if(currentStep == PasswordResetStep.request) ...[
+
+                                                                     defaultTextfield(
+                                                                       nameCamp: S.of(dialogContext).user,
+                                                                       controllerCamp: usernameController,
+                                                                       context: dialogContext,
                                                                      ),
-                                                                     SizedBox(width: 25),
-                                                                     materialButton(
-                                                                       nameAction: S.of(dialogContext).back,
-                                                                       function: () {
-                                                                         Navigator.of(dialogContext).pop(true);
-                                                                       },
-                                                                     )
+
+                                                                     defaultTextfield(
+                                                                       nameCamp: S.of(dialogContext).mail,
+                                                                       controllerCamp: mailController,
+                                                                       context: dialogContext,
+                                                                     ),
+
+                                                                     const SizedBox(height: 20),
+
+                                                                     Row(
+                                                                       mainAxisAlignment: MainAxisAlignment.center,
+                                                                       children: [
+                                                                         materialButton(
+                                                                             nameAction:  S.of(context).reset,
+                                                                             function: () => requestPass()
+                                                                         ),
+                                                                         SizedBox(width: 25),
+                                                                         materialButton(
+                                                                           nameAction: S.of(dialogContext).back,
+                                                                           function: () {
+                                                                             Navigator.of(dialogContext).pop(true);
+                                                                           },
+                                                                         )
+                                                                       ],
+                                                                     ),
                                                                    ],
-                                                                 ),
-                                                               ],
-                                                               if(currentStep == PasswordResetStep.verify) ...[
+                                                                   if(currentStep == PasswordResetStep.verify) ...[
 
-                                                                   defaultTextfield(
-                                                                     nameCamp:  S.of(context).recovery_code,
-                                                                     controllerCamp: tokenController,
-                                                                     context: dialogContext,
+                                                                       defaultTextfield(
+                                                                         nameCamp:  S.of(context).recovery_code,
+                                                                         controllerCamp: tokenController,
+                                                                         context: dialogContext,
+                                                                       ),
+
+                                                                       const SizedBox(height: 20),
+
+                                                                       Wrap(
+                                                                         alignment: WrapAlignment.center,
+                                                                         spacing: 25,
+                                                                         runSpacing: 10,
+                                                                         children: [
+
+                                                                           materialButton(
+                                                                               nameAction:  S.of(context).verify,
+                                                                               function: () => verifyCode()
+                                                                           ),
+
+                                                                           materialButton(
+                                                                             nameAction: S.of(dialogContext).back,
+                                                                             function: () {
+                                                                               setState((){
+                                                                                  currentStep = PasswordResetStep.request;
+                                                                               });
+                                                                             },
+                                                                           ),
+                                                                         ],
+                                                                       ),
+                                                                 ],
+                                                                 if(currentStep == PasswordResetStep.changuePassword) ...[
+
+                                                                   textfieldPassword(
+                                                                       nameCamp: S.of(context).password,
+                                                                       controllerCamp: passwordController,
+                                                                       obscureText: !showPassword,
+                                                                       context: context,
                                                                    ),
 
-                                                                   const SizedBox(height: 20),
-
-                                                                   Row(
-                                                                     mainAxisAlignment: MainAxisAlignment.center,
-                                                                     children: [
-
-                                                                       materialButton(
-                                                                           nameAction:  S.of(context).verify,
-                                                                           function: () => verifyCode()
-                                                                       ),
-                                                                       SizedBox(width: 25),
-                                                                       materialButton(
-                                                                         nameAction: S.of(dialogContext).back,
-                                                                         function: () {
-                                                                           setState((){
-                                                                              currentStep = PasswordResetStep.request;
-                                                                           });
-                                                                         },
-                                                                       ),
-                                                                     ],
-                                                                   ),
-                                                             ],
-                                                             if(currentStep == PasswordResetStep.changuePassword) ...[
-
-                                                               textfieldPassword(
-                                                                   nameCamp: S.of(context).password,
-                                                                   controllerCamp: passwordController,
-                                                                   obscureText: !showPassword,
-                                                                   context: context,
-                                                               ),
-
-                                                               genericCheckbox(
-                                                                   text: S.of(context).show_password,
-                                                                   value: showPassword,
-                                                                   onChanged: (value) {
-                                                                      setState((){
-                                                                         showPassword = value ?? false;
-                                                                      });
-                                                                   }),
+                                                                   genericCheckbox(
+                                                                       text: S.of(context).show_password,
+                                                                       value: showPassword,
+                                                                       onChanged: (value) {
+                                                                          setState((){
+                                                                             showPassword = value ?? false;
+                                                                          });
+                                                                       }),
 
 
                                                                textfieldPassword(
@@ -300,36 +312,38 @@ Future<bool?> forgotPassword(
                                                                    context: context,
                                                                ),
 
-                                                               genericCheckbox(
-                                                                   text: S.of(context).show_password,
-                                                                   value: showConfirmPassword,
-                                                                   onChanged: (value) {
-                                                                     setState((){
-                                                                       showConfirmPassword = value ?? false;
-                                                                     });
-                                                                   }),
+                                                                   genericCheckbox(
+                                                                       text: S.of(context).show_password,
+                                                                       value: showConfirmPassword,
+                                                                       onChanged: (value) {
+                                                                         setState((){
+                                                                           showConfirmPassword = value ?? false;
+                                                                         });
+                                                                       }),
 
-                                                                  const SizedBox(height: 20,),
+                                                                      const SizedBox(height: 20,),
 
-                                                                materialButton(
-                                                                    nameAction: S.of(context).change_password,
-                                                                    function: () => changePassword()
-                                                                ),
+                                                                    materialButton(
+                                                                        nameAction: S.of(context).change_password,
+                                                                        function: () => changePassword()
+                                                                    ),
 
-                                                             ]
-                                                           ],
+                                                                 ]
+                                                               ],
+                                                           ),
                                                        ),
-                                                   ),
+                                                   )
                                                )
-                                           )
-                                       ],
+                                           ],
+                                        ),
                                     ),
-                                ),
-                             if (isLoading)
-                               LoadingOverlay()
-                           ],
-                       ),
-                    );
+                                 if (isLoading)
+                                   LoadingOverlay()
+                               ],
+                           ),
+                        );
+                     }
+                   );
                  }
              );
        });
