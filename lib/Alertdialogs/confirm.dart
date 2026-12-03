@@ -26,7 +26,12 @@ Future<bool> confirm(BuildContext  context, String action) async {
                  height: dialogHeight,
                  child: Column(
                      children: [
-                       headDialog(title:S.of(dialogContext).confirm),
+                       headDialog(
+                           title:S.of(dialogContext).confirm,
+                           onClose: () {
+                                Navigator.of(dialogContext).pop(true);
+                           },
+                       ),
                        Expanded(
                          child: Padding(
                          padding: const EdgeInsets.only(

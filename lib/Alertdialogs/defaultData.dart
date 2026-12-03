@@ -28,7 +28,9 @@ Future<FuenteData?> defaultData (BuildContext  context) async {
                         height: 175,
                         child: Column(
                           children: [
-                            headDialog(title: S.of(dialogContext).select_how_continue),
+                            headDialog(
+                                title: S.of(dialogContext).select_how_continue,
+                            ),
                            Padding(
                                 padding: const EdgeInsets.only(
                                    left: 20,

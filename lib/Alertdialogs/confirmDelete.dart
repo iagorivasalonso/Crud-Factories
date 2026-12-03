@@ -24,7 +24,11 @@ Future<bool> confirmDelete(BuildContext  context, String array) async {
                height: 175,
                child: Column(
                  children: [
-                   headDialog(title:S.of(dialogContext).delete),
+                   headDialog(title:S.of(dialogContext).delete,
+                   onClose: () {
+                         Navigator.of(dialogContext).pop(true);
+                    },
+                   ),
                    Expanded(
                      child: Padding(
                        padding:  const EdgeInsets.only(
