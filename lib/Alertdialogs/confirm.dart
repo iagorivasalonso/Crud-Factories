@@ -44,7 +44,7 @@ Future<bool> confirm(BuildContext  context, String action) async {
                                      style: TextStyle(color: Colors.white),
                                    ),
                                    onPressed: () async {
-                                     Navigator.of(context).pop(false);
+                                     Navigator.of(context).pop(true);
                                    },
                                  ),
                                ),
