@@ -6,9 +6,9 @@ enum FuenteData {
      defaultData,
      newData
 }
-Future<FuenteData> defaultData (BuildContext  context) async {
+Future<FuenteData?> defaultData (BuildContext  context) async {
 
-          return await   showDialog(
+         return await showDialog<FuenteData>(
                 context: context,
                 barrierDismissible: true,
                 builder: (BuildContext dialogContext, ) {
