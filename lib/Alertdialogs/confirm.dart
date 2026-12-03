@@ -13,7 +13,7 @@ Future<bool> confirm(BuildContext  context, String action) async {
          final screenHeight =  MediaQuery.of(dialogContext).size.height;
 
          final dialogHeight = action.length > 60 ? 230.0 : 215.0;
-print(screenWidth);
+
          if (screenWidth < 250 || screenHeight < dialogHeight) {
            return const SizedBox.shrink();
          }
