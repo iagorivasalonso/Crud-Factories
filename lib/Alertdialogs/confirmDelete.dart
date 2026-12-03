@@ -6,67 +6,79 @@ import 'package:flutter/material.dart';
 
 Future<bool> confirmDelete(BuildContext  context, String array) async {
 
-   bool regisDelete = await showDialog(
+   bool? regisDelete = await showDialog<bool>(
        context: context,
-       builder: (BuildContext context) {
-         return StatefulBuilder(
-           builder: (BuildContext context, void Function(void Function()) setState) => Dialog(
+       builder: (BuildContext dialogContext) {
+
+
+         final screenWidth = MediaQuery.of(dialogContext).size.width;
+         final screenHeight =  MediaQuery.of(dialogContext).size.height;
+
+         if (screenWidth < 335 || screenHeight <185) {
+           return const SizedBox.shrink();
+         }
+         return Dialog(
              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
              child: SizedBox(
                width: 350,
                height: 175,
                child: Column(
                  children: [
-                   headDialog(title:S.of(context).delete),
+                   headDialog(title:S.of(dialogContext).delete),
                    Expanded(
                      child: Padding(
-                       padding:  const EdgeInsets.only(left: 25,top: 25, bottom: 15),
-                       child: Text(LocalizationHelper.supr_array(context, array),
-                         maxLines: 1,
+                       padding:  const EdgeInsets.only(
+                           left: 20,
+                           right: 15,
+                           top: 30
+                       ),
+                       child: Text(LocalizationHelper.supr_array(dialogContext, array),
+                         maxLines: 2,
                          overflow: TextOverflow.ellipsis,),
                      ),
                    ),
-                   Expanded(
+
+                   Padding(
+                     padding:  const EdgeInsets.only(
+                       left: 20,
+                       right: 20,
+                       bottom: 15,
+                     ),
                      child: Row(
                        children: [
                          Expanded(
-                           child: Padding(
-                             padding: const EdgeInsets.only(left: 70, right: 15),
+                           child: MaterialButton(
+                             color: Colors.lightBlue,
+                             child: Text(S.of(dialogContext).yes,style: TextStyle(color: Colors.white),),
+                             onPressed:() async {
+                               Navigator.of(dialogContext).pop(true);
+                             },
+                           ),
+                          ),
+                           const SizedBox(width: 15),
+                           Expanded(
                              child: MaterialButton(
-                                 color: Colors.lightBlue,
-                                 child: Text(S.of(context).yes,style: TextStyle(color: Colors.white),),
-                               onPressed:() async {
-                                 Navigator.of(context).pop(true);
+                               color: Colors.lightBlue,
+                               child: Text(
+                                 S.of(dialogContext).no,
+                                 style: TextStyle(color: Colors.white),
+                               ),
+                               onPressed: () {
+                                 Navigator.of(dialogContext).pop(false);
                                },
                              ),
                            ),
-                         ),
-                         Expanded(
-                           child: Padding(
-                             padding:  const EdgeInsets.only(left: 5, right: 70),
-                             child: MaterialButton(
-                                 color: Colors.lightBlue,
-                                 child: Text(S.of(context).no,style:  TextStyle(color: Colors.white),),
-                                 onPressed:(){
-                                   Navigator.of(context).pop(false);
-                                 },
-
-                             ),
-                           ),
-                         ),
-
                        ],
                      ),
-                   )
+                   ),
                  ],
                ),
              ),
-           ),
          );
        });
 
 
-   return regisDelete;
+   return regisDelete ?? false;
 }
 
 
