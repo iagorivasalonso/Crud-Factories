@@ -1,4 +1,5 @@
 
+import 'package:crud_factories/Alertdialogs/typeConnection.dart';
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -42,7 +43,7 @@ StatefulBuilder headDialog({
                   if (title == S.of(context).category_error) {
                     Navigator.of(context).pop(3);
                   } else {
-                    Navigator.of(context).pop(false);
+                    Navigator.of(context).pop(FuentData.csv);
                   }
 
                 },
