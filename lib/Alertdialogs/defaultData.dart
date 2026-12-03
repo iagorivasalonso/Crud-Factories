@@ -11,65 +11,71 @@ Future<FuenteData> defaultData (BuildContext  context) async {
           return await   showDialog(
                 context: context,
                 barrierDismissible: true,
-                builder: (BuildContext context, ) {
+                builder: (BuildContext dialogContext, ) {
 
-                  String title = S.of(context).select_how_continue;
+                  final screenWidth = MediaQuery.of(dialogContext).size.width;
+                  final screenHeight =  MediaQuery.of(dialogContext).size.height;
 
-                  return StatefulBuilder(
-                    builder: (BuildContext context0, void Function(void Function()) setState) => Dialog(
+                  if (screenWidth < 400 || screenHeight < 210) {
+                    return const SizedBox.shrink();
+                  }
+
+
+                  return  Dialog(
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
                       child: SizedBox(
                         width: 500,
                         height: 175,
                         child: Column(
                           children: [
-                            headDialog(title: title),
-                            Expanded(
-                              child: Padding(
-                                padding:  EdgeInsets.only(left: 25,top: 25, bottom: 15),
-                                child: Text(S.of(context).no_data_available,
-
+                            headDialog(title: S.of(dialogContext).select_how_continue),
+                           Padding(
+                                padding: const EdgeInsets.only(
+                                   left: 20,
+                                   right: 15,
+                                   top: 35,
+                                   bottom: 10,
+                                ),
+                                child: Text(S.of(dialogContext).no_data_available,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,),
                               ),
-                            ),
 
-                            Expanded(
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                top: 20,
+                                left: 20,
+                                right: 20,
+                              ),
                               child: Row(
                                 children: [
                                   Expanded(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(left: 70, right: 15),
-                                      child: MaterialButton(
-                                        color: Colors.lightBlue,
-                                        child:  Text(S.of(context).view_demo,style:  TextStyle(color: Colors.white),),
-                                        onPressed:() async {
-                                          Navigator.of(context).pop(FuenteData.defaultData);
-                                        },
-                                      ),
+                                    child: MaterialButton(
+                                      color: Colors.lightBlue,
+                                      child:  Text(S.of(dialogContext).view_demo,style:  TextStyle(color: Colors.white),),
+                                      onPressed:() async {
+                                        Navigator.of(dialogContext).pop(FuenteData.defaultData);
+                                      },
                                     ),
                                   ),
+                                  const SizedBox(width: 15),
                                   Expanded(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(left: 5, right: 78),
-                                      child: MaterialButton(
-                                        color: Colors.lightBlue,
-                                        child:  Text(S.of(context).load_data,style:  TextStyle(color: Colors.white),),
-                                        onPressed:(){
-                                          Navigator.of(context).pop(FuenteData.newData);
-                                        },
-                                      ),
+                                    child: MaterialButton(
+                                      color: Colors.lightBlue,
+                                      child:  Text(S.of(dialogContext).load_data,style:  TextStyle(color: Colors.white),),
+                                      onPressed:(){
+                                        Navigator.of(dialogContext).pop(FuenteData.newData);
+                                      },
                                     ),
                                   ),
 
                                 ],
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
-                    ),
-                  );
+                    );
 
                 });
 }
