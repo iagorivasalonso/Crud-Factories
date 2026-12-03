@@ -5,57 +5,64 @@ import 'package:flutter/material.dart';
 
 Future<bool> confirm(BuildContext  context, String action) async {
 
-
-  double heightAlert = 185.0 + (2 * 15.0);
-  double dialogHeight = heightAlert.clamp(185.0, 400.0);
-
-  bool? conf = await showDialog(
+  bool? conf = await showDialog<bool>(
        context: context,
-       builder: (BuildContext context) {
-         return StatefulBuilder(
-           builder: (BuildContext context, void Function(void Function()) setState) => Dialog(
+       builder: (BuildContext dialogContext) {
+
+         final screenWidth = MediaQuery.of(dialogContext).size.width;
+         final screenHeight =  MediaQuery.of(dialogContext).size.height;
+
+         final dialogHeight = action.length > 60 ? 230.0 : 215.0;
+print(screenWidth);
+         if (screenWidth < 250 || screenHeight < dialogHeight) {
+           return const SizedBox.shrink();
+         }
+
+
+         return Dialog(
              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
              child: SizedBox(
-                 width:  320,
-                 height: action.length > 60
-                     ? 230
-                     : dialogHeight,
+                 width:  screenWidth < 400 ? double.infinity : 320,
+                 height: dialogHeight,
                  child: Column(
                      children: [
-                       headDialog(title:S.of(context).confirm),
-                       Expanded(child: Padding(
-                         padding: const EdgeInsets.only(left: 25,right: 15, top:25),
-                         child: Text(action,
-                           maxLines: 2,
-                           overflow: TextOverflow.ellipsis,),
+                       headDialog(title:S.of(dialogContext).confirm),
+                       Expanded(
+                         child: Padding(
+                         padding: const EdgeInsets.only(
+                           left: 20,
+                           right: 15,
+                           top: 35,
+                         ),
+                         child: Text(
+                           action,
+                           textAlign: TextAlign.center,
+                           maxLines: 3,
+                           overflow: TextOverflow.ellipsis,
+                         ),
                        ),
                        ),
 
-                       Expanded(
-                         child: Row(
-                           children: [
-                             Expanded(
-                               child: Padding(
-                                 padding: const EdgeInsets.only(left: 110, right: 110),
-                                 child: MaterialButton(
-                                   color: Colors.lightBlue,
-                                   child:  Text(
-                                     S.of(context).acept,
-                                     style: TextStyle(color: Colors.white),
-                                   ),
-                                   onPressed: () async {
-                                     Navigator.of(context).pop(true);
-                                   },
-                                 ),
-                               ),
-                             ),
-                           ],
+                       Padding(
+                         padding: const EdgeInsets.only(
+                           left: 20,
+                           right: 20,
+                           bottom: 15,
+                         ),
+                         child: MaterialButton(
+                           color: Colors.lightBlue,
+                           child:  Text(
+                             S.of(dialogContext).acept,
+                             style: TextStyle(color: Colors.white),
+                           ),
+                           onPressed: () async {
+                             Navigator.of(dialogContext).pop(true);
+                           },
                          ),
                        ),
                      ]
                  )
              ),
-           ),
          );
 
        });
