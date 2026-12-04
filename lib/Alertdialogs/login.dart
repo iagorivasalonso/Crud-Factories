@@ -48,7 +48,11 @@ Future<void> LoginPage (BuildContext context) async {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          headDialog(title: S.of(context).user_access),
+                          headDialog(title: S.of(context).user_access,
+                        onClose: () {
+                              Navigator.of(context).pop(true);
+                              },
+                          ),
                           Flexible(
                             child: SingleChildScrollView(
                               child: Padding(
