@@ -596,10 +596,6 @@ class _FactoryFromPageState extends State<FactoryFromPage> {
       context.read<EditStateProvider>().markChanged();
     }
 
-      selectedSector = providerSectors.sectors.firstWhere(
-              (s) => s.id == sectorChoose.id,
-      );
-
       setState(() {
         selectedSector = sectorChoose;
       });
