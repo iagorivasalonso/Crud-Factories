@@ -14,13 +14,13 @@ Future<bool> confirmDelete(BuildContext  context, String array) async {
          final screenWidth = MediaQuery.of(dialogContext).size.width;
          final screenHeight =  MediaQuery.of(dialogContext).size.height;
 
-         if (screenWidth < 335 || screenHeight <185) {
+         if (screenWidth < 300 || screenHeight <185) {
            return const SizedBox.shrink();
          }
          return Dialog(
              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
              child: SizedBox(
-               width: 350,
+               width: screenWidth * 0.3,
                height: 175,
                child: Column(
                  children: [

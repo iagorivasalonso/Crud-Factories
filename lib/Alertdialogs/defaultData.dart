@@ -16,7 +16,7 @@ Future<FuenteData?> defaultData (BuildContext  context) async {
                   final screenWidth = MediaQuery.of(dialogContext).size.width;
                   final screenHeight =  MediaQuery.of(dialogContext).size.height;
 
-                  if (screenWidth < 400 || screenHeight < 210) {
+                  if (screenWidth < 300 || screenHeight < 210) {
                     return const SizedBox.shrink();
                   }
 
@@ -24,7 +24,7 @@ Future<FuenteData?> defaultData (BuildContext  context) async {
                   return  Dialog(
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
                       child: SizedBox(
-                        width: 500,
+                        width: screenWidth * 0.3,
                         height: 175,
                         child: Column(
                           children: [
