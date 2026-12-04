@@ -22,7 +22,7 @@ Future<bool> confirm(BuildContext  context, String action) async {
          return Dialog(
              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
              child: SizedBox(
-                 width:  screenWidth < 400 ? double.infinity : 320,
+                 width: screenWidth * 0.3,
                  height: dialogHeight,
                  child: Column(
                      children: [

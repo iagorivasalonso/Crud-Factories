@@ -19,7 +19,7 @@ void closeAlert(BuildContext  context) {
         return  Dialog(
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
               child: SizedBox(
-                width:  50,
+                width: screenWidth * 0.3,
                 height: 175,
                 child: Column(
                   children: [
