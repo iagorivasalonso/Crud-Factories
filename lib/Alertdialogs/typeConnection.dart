@@ -1,3 +1,4 @@
+import 'package:crud_factories/Widgets/dialogButton.dart' show dialogButton;
 import 'package:crud_factories/Widgets/headAlertDialog.dart';
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -10,90 +11,101 @@ enum FuentData {
 
 Future<FuentData?> TypeConnectionDialog (BuildContext  context) async {
 
-  return await  showDialog(
+  return await  showDialog<FuentData>(
       context: context,
       barrierDismissible: true,
-      builder: (BuildContext context, ) {
-        return StatefulBuilder(
-          builder: (BuildContext context0, void Function(void Function()) setState) => Dialog(
+      builder: (BuildContext dialogContext) {
+
+        final screenWidth = MediaQuery.of(dialogContext).size.width;
+        final screenHeight = MediaQuery.of(dialogContext).size.height;
+
+        if(screenWidth < 300 || screenHeight < 210){
+          return const SizedBox();
+        }
+
+        final isMobile = screenWidth < 430.0;
+
+        return Dialog(
+            insetPadding: const EdgeInsets.symmetric(
+               horizontal: 15,
+               vertical: 24
+            ),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
             child: SizedBox(
-              width: 340,
-              height: 175,
+              width: isMobile ? 300 : screenWidth * 0.3,
+              height: isMobile ? 310 : 175,
               child: Column(
                 children: [
-                  headDialog(title: S.of(context).font_type),
+                  headDialog(title: S.of(dialogContext).font_type,
+                            onClose: (){
+                              Navigator.of(dialogContext).pop(FuentData.empty);
+                            }),
                   Expanded(
                     child: Padding(
-                      padding:  EdgeInsets.only(left: 25,top: 25, bottom: 15),
-                      child: Text(S.of(context).what_type_of_database_do_you_want_to_use,
-                        maxLines: 1,
+                      padding:  EdgeInsets.only(
+                          left: 20,
+                          right: 15,
+                          top: 15),
+                      child: Text(S.of(dialogContext).what_type_of_database_do_you_want_to_use,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,),
                     ),
                   ),
 
-                  const SizedBox( height: 10,),
-
                   Padding(
-                      padding: const EdgeInsetsGeometry.only(bottom: 20),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      padding: const EdgeInsetsGeometry.only(bottom: 10),
+                      child:  isMobile
+                      ? Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          MaterialButton(
-                            color: Colors.lightBlue,
-                            child: Text(
-                              S.of(context).csv,
-                              style: const TextStyle(
-                                color: Colors.white,
-                              ),
-                            ),
-                            onPressed: () {
-                              Navigator.pop(
-                                context,
-                                FuentData.csv,
-                              );
-                            },
+                          dialogButton<FuentData>(
+                            dialogContext,
+                            S.of(dialogContext).csv,
+                            FuentData.csv,
                           ),
-                          const SizedBox(width: 15),
-                          MaterialButton(
-                            color: Colors.lightBlue,
-                            child: Text(
-                              S.of(context).sql,
-                              style: const TextStyle(
-                                color: Colors.white,
-                              ),
-                            ),
-                            onPressed: () {
-                              Navigator.pop(
-                                context,
-                                FuentData.sql,
-                              );
-                            },
+                          dialogButton<FuentData>(
+                            dialogContext,
+                            S.of(dialogContext).sql,
+                            FuentData.sql,
                           ),
-                          const SizedBox(width: 15),
-                          MaterialButton(
-                            color: Colors.lightBlue,
-                            child: Text(
-                              S.of(context).new_male,
-                              style: const TextStyle(
-                                color: Colors.white,
-                              ),
-                            ),
-                            onPressed: () {
-                              Navigator.pop(
-                                context,
-                                FuentData.empty,
-                              );
-                            },
+                          dialogButton<FuentData>(
+                            dialogContext,
+                            S.of(dialogContext).new_male,
+                            FuentData.empty,
                           ),
                         ],
-                      ),
+                      )
+                      : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: dialogButton<FuentData>(
+                                  dialogContext,
+                                  S.of(dialogContext).csv,
+                                  FuentData.csv,
+                                ),
+                              ),
+                              Flexible(
+                                child: dialogButton<FuentData>(
+                                  dialogContext,
+                                  S.of(dialogContext).sql,
+                                  FuentData.sql,
+                                ),
+                              ),
+                              Flexible(
+                                child: dialogButton<FuentData>(
+                                  dialogContext,
+                                  S.of(dialogContext).new_male,
+                                  FuentData.empty,
+                                ),
+                              ),
+                            ],
+                  ),
                   )
 
                 ],
               ),
             ),
-          ),
         );
 
       });
