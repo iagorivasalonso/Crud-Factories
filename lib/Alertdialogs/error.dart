@@ -5,29 +5,38 @@ import 'package:flutter/material.dart';
 
 Future<bool> error(BuildContext  context, String action, [format]) async {
 
-  double heightAlert = 185.0 + (2 * 15.0);
-  double dialogHeight = heightAlert.clamp(185.0, 400.0);
-
   bool? err = await showDialog(
       context: context,
       barrierDismissible: true,
-      builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (BuildContext context, void Function(void Function()) setState) => Dialog(
+      builder: (BuildContext dialogContext) {
+
+        final screenWidth = MediaQuery.of(dialogContext).size.width;
+        final screenHeight = MediaQuery.of(dialogContext).size.height;
+
+        if(screenWidth < 300 || screenHeight < 210){
+             return const SizedBox();
+        }
+
+        final dialogHeight = format == null
+             ? (action.length < 55 ? 175.0 : 200.0)
+             : 215.0;
+
+        return Dialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
             child: SizedBox(
-              width: 400,
-              height: format == null
-                  ? action.length < 55
-                      ? 175
-                      : 200
-                  : dialogHeight,
+              width: screenWidth * 0.3,
+              height: dialogHeight,
               child: Column(
                 children: [
-                  headDialog(title: S.of(context).error),
+                  headDialog(
+                    title: S.of(dialogContext).error,
+                    onClose: () {
+                      Navigator.of(dialogContext).pop(false);
+                    },
+                  ),
                   Expanded(
                     child: Padding(
-                      padding:  const EdgeInsets.only(left: 25,top: 20, bottom: 10.0 ,right: 20),
+                      padding:  const EdgeInsets.only(left: 25,top: 20, right: 20, bottom: 10),
                       child: format == null
                         ? Column(
                         children: [
@@ -42,44 +51,40 @@ Future<bool> error(BuildContext  context, String action, [format]) async {
                         children: [
                           Expanded(
                             child: Text(action,
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,),
                           ),
 
                           Expanded(
                             child: Text(format,
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 150, right: 150),
-                            child: MaterialButton(
-                              color: Colors.lightBlue,
-                              child: Text(
-                                S.of(context).acept,
-                                style: TextStyle(color: Colors.white),
-                              ),
-                              onPressed: () async {
-                                Navigator.of(context).pop(false);
-                              },
-                            ),
+
+                   Padding(
+                      padding: const EdgeInsets.only(
+                            left: 20,
+                            right: 20,
+                            bottom: 15,
+                      ),
+                     child: MaterialButton(
+                          color: Colors.lightBlue,
+                          child: Text(
+                            S.of(dialogContext).acept,
+                            style: TextStyle(color: Colors.white),
                           ),
+                          onPressed: () {
+                            Navigator.of(dialogContext).pop(false);
+                          },
                         ),
-                      ],
-                    ),
-                  ),
+                   ),
                 ],
               ),
             ),
-          ),
         );
 
       },

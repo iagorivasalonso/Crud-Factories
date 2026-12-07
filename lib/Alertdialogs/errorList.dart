@@ -11,20 +11,36 @@ Future<bool> showErrors(BuildContext context, List<String> errorFiles) async {
   bool? err = await showDialog(
     context: context,
     barrierDismissible: true,
-    builder: (BuildContext context) {
-      return StatefulBuilder(
-        builder: (BuildContext context, void Function(void Function()) setState) => Dialog(
+    builder: (BuildContext dialogContext) {
+
+      final screenWidth = MediaQuery.of(dialogContext).size.width;
+      final screenHeight = MediaQuery.of(dialogContext).size.height;
+
+      if(screenWidth < 300 || screenHeight < 210){
+        return const SizedBox();
+      }
+
+      return Dialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
           child: SizedBox(
-            width: 400,
+            width: screenWidth * 0.3,
             height: dialogHeight,
             child: Column(
               children: [
-                headDialog(title: S.of(context).error),
+                headDialog(
+                    title: S.of(dialogContext).error,
+                    onClose: () {
+                      Navigator.of(dialogContext).pop(false);
+                    }
+                ),
                 Expanded(
                   flex: 2,
                   child: Padding(
-                    padding:  const EdgeInsets.only(left: 25,top: 25,right: 20, bottom: 10.0
+                    padding:  const EdgeInsets.only(
+                        left: 25,
+                        top: 25,
+                        right: 20,
+                        bottom: 10
                     ),
                     child: ListView.builder(
                       itemCount: errorFiles.length,
@@ -45,22 +61,25 @@ Future<bool> showErrors(BuildContext context, List<String> errorFiles) async {
                   ),
                 ),
                 Padding(
-                  padding:  const EdgeInsets.only(left: 150, right: 150, bottom: 15),
+                  padding: const EdgeInsets.only(
+                    left: 20,
+                    right: 20,
+                    bottom: 15,
+                  ),
                   child: MaterialButton(
                     color: Colors.lightBlue,
                     child: Text(
-                      S.of(context).acept,
+                      S.of(dialogContext).acept,
                       style: TextStyle(color: Colors.white),
                     ),
                     onPressed: () async {
-                      Navigator.of(context).pop(false);
+                      Navigator.of(dialogContext).pop(false);
                     },
                   ),
                 ),
               ],
             ),
           ),
-        ),
       );
     },
   );
