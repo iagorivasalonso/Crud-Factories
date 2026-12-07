@@ -29,18 +29,33 @@ Future<MailConfiguration?> newMailConfiguration (BuildContext context) async {
   final MailConfiguration? miConfiguration = await showDialog<MailConfiguration>(
       context: context,
       barrierDismissible: true,
-      builder: (context) {
+      builder: (dialogContext) {
+
+        final screenWidth = MediaQuery.of(dialogContext).size.width;
+
+        if (screenWidth < 300) {
+          return const SizedBox.shrink();
+        }
+
         return StatefulBuilder(
             builder: (context,setState) {
               return Dialog(
+                insetPadding: const EdgeInsets.symmetric(
+                   horizontal: 15,
+                   vertical: 24
+                ),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
                 child: SingleChildScrollView(
                   child: SizedBox(
-                    width: 450,
+                    width: screenWidth * 0.3,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        headDialog(title:  S.of(context).new_smtp_configuration),
+                            headDialog(title:  S.of(context).new_smtp_configuration,
+                            onClose: () {
+                                   Navigator.of(dialogContext).pop();
+                            },
+                        ),
                         defaultTextfield(
                             nameCamp: S.of(context).company,
                             controllerCamp: companyController,
