@@ -49,9 +49,9 @@ void closeAlert(BuildContext  context) {
                         children: [
                           Expanded(
                             child: materialButton(
-                              nameAction: S.of(context).no,
+                              nameAction: S.of(context).yes,
                               function: () async {
-                                Navigator.of(dialogContext).pop(false);
+                                Navigator.of(dialogContext).pop(true);
                                 await windowManager.destroy();
                               },
                             ),
