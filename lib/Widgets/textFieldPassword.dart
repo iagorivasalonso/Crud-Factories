@@ -1,4 +1,5 @@
 import 'package:crud_factories/Backend/Providers/EditStateProvider.dart';
+import 'package:crud_factories/Functions/isNotAndroid.dart' show isNotMobile;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,7 +13,7 @@ Widget textfieldPassword({
 
 }) {
   final field = SizedBox(
-    height: 40,
+    height: !isNotMobile() ? 56 :  40,
     child: TextField(
       enabled: campEdit,
       obscureText: obscureText,
@@ -23,6 +24,10 @@ Widget textfieldPassword({
             ? Colors.grey.shade200
             : Colors.white,
 
+        labelText: !isNotMobile()
+                   ? nameCamp
+                   : null,
+        floatingLabelBehavior: FloatingLabelBehavior.auto,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
@@ -53,8 +58,6 @@ Widget textfieldPassword({
         ),
       ),
       onChanged: (value) {
-        if (context == null) return;
-
         final changed = (campOld ?? '') != controllerCamp.text;
 
         if (changed) {
@@ -66,27 +69,19 @@ Widget textfieldPassword({
     ),
   );
 
+  if (!isNotMobile()) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 20,
+      ),
+      child: field,
+    );
+  }
+
   return LayoutBuilder(
     builder: (context, constraints) {
       final width = constraints.maxWidth;
-      if (width < 350) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 20,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (nameCamp.isNotEmpty) ...[
-                Text(nameCamp),
-                const SizedBox(height: 5),
-              ],
-              field,
-            ],
-          ),
-        );
-      }
 
       return Padding(
         padding: EdgeInsets.only(

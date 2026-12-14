@@ -1,5 +1,6 @@
 
 import 'package:crud_factories/Backend/Providers/EditStateProvider.dart' show EditStateProvider;
+import 'package:crud_factories/Functions/isNotAndroid.dart' show isNotMobile;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -13,10 +14,10 @@ Widget defaultTextfield({
   required BuildContext context,
 }){
 
-  final width = MediaQuery.of(context).size.width;
+
 
      final field = SizedBox(
-           height: 40,
+           height: !isNotMobile() ? 56 : 40,
            child: TextField(
              enabled: campEdit ?? true,
              controller: controllerCamp,
@@ -26,7 +27,10 @@ Widget defaultTextfield({
                fillColor: campEdit == false
                    ? Colors.grey.shade200
                    : Colors.white,
-
+               labelText: !isNotMobile() && nameCamp.isNotEmpty
+                           ? nameCamp
+                           :null,
+               floatingLabelBehavior: FloatingLabelBehavior.auto,
                border: OutlineInputBorder(
                  borderRadius: BorderRadius.circular(10),
                  borderSide: BorderSide(
@@ -75,22 +79,13 @@ Widget defaultTextfield({
            ),
      );
 
-  if (width < 350) {
+  if (!isNotMobile()) {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: 10,
         vertical: 20,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (nameCamp.isNotEmpty) ...[
-            Text(nameCamp),
-            const SizedBox(height: 5),
-          ],
-          field,
-        ],
-      ),
+      child: field,
     );
   }
 
@@ -98,7 +93,6 @@ Widget defaultTextfield({
   return  LayoutBuilder(
     builder: (context, constraints) {
       final width = constraints.maxWidth;
-
 
       return Padding(
         padding: EdgeInsets.only(
