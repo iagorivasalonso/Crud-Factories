@@ -1,3 +1,4 @@
+import 'package:crud_factories/Functions/isNotAndroid.dart';
 import 'package:flutter/material.dart';
 
 MaterialButton materialButton({
@@ -8,6 +9,11 @@ MaterialButton materialButton({
   return MaterialButton(
     color: Colors.lightBlue,
     onPressed: function,
+    shape: RoundedRectangleBorder(
+      borderRadius:  BorderRadius.circular(
+          !isNotMobile() ? 0 : 10
+      )
+    ),
     padding: icon != null ? EdgeInsets.zero : null,
     minWidth: icon != null ? 0 : 88,
     child: icon != null
