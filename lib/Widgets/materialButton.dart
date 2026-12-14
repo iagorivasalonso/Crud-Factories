@@ -11,7 +11,7 @@ MaterialButton materialButton({
     onPressed: function,
     shape: RoundedRectangleBorder(
       borderRadius:  BorderRadius.circular(
-          !isNotMobile() ? 0 : 10
+          !isNotMobile() ? 30 : 0
       )
     ),
     padding: icon != null ? EdgeInsets.zero : null,
