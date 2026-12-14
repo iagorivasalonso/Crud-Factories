@@ -1,4 +1,5 @@
 
+import 'package:crud_factories/Widgets/materialButton.dart' show materialButton;
 import 'package:flutter/material.dart';
 
 Widget dialogButton<T> (
@@ -9,12 +10,9 @@ Widget dialogButton<T> (
 
   return Padding(
     padding: const EdgeInsets.all(8.0),
-    child: MaterialButton(
-      color: Colors.lightBlue,
-      child: Text(text,
-        style: const TextStyle( color: Colors.white),
-      ),
-      onPressed: () {
+    child: materialButton(
+      nameAction: text,
+      function: () {
         Navigator.of(context).pop<T>(result);
       },
     ),

@@ -1,4 +1,5 @@
 import 'package:crud_factories/Widgets/headAlertDialog.dart';
+import 'package:crud_factories/Widgets/materialButton.dart' show materialButton;
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:crud_factories/helpers/localization_helper.dart';
 import 'package:flutter/material.dart';
@@ -51,25 +52,20 @@ Future<bool> confirmDelete(BuildContext  context, String array) async {
                      child: Row(
                        children: [
                          Expanded(
-                           child: MaterialButton(
-                             color: Colors.lightBlue,
-                             child: Text(S.of(dialogContext).yes,style: TextStyle(color: Colors.white),),
-                             onPressed:() async {
+                           child: materialButton(
+                             nameAction: S.of(context).yes,
+                             function: () async {
                                Navigator.of(dialogContext).pop(true);
                              },
                            ),
                           ),
                            const SizedBox(width: 15),
                            Expanded(
-                             child: MaterialButton(
-                               color: Colors.lightBlue,
-                               child: Text(
-                                 S.of(dialogContext).no,
-                                 style: TextStyle(color: Colors.white),
-                               ),
-                               onPressed: () {
-                                 Navigator.of(dialogContext).pop(false);
-                               },
+                             child: materialButton(
+                                   nameAction: S.of(context).no,
+                                   function: () async {
+                                          Navigator.of(dialogContext).pop(false);
+                                   },
                              ),
                            ),
                        ],

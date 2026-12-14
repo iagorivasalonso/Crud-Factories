@@ -2,6 +2,8 @@ import 'package:crud_factories/Widgets/headAlertDialog.dart';
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
+import '../Widgets/materialButton.dart';
+
 
 Future<bool> warning(BuildContext  context,String action) async{
 
@@ -48,28 +50,22 @@ Future<bool> warning(BuildContext  context,String action) async{
                    child: Row(
                      children: [
                        Expanded(
-                         child: MaterialButton(
-                           child: Text(S.of(dialogContext).yes,
-                             style: TextStyle(color: Colors.white),),
-                           color: Colors.lightBlue,
-                           onPressed:(){
+                         child: materialButton(
+                          nameAction: S.of(dialogContext).yes,
+                           function:(){
                              Navigator.of(dialogContext).pop(true);
                            },
-
                          ),
                        ),
                        const SizedBox(width: 15),
                        Expanded(
-                         child: MaterialButton(
-                           child: Text(S.of(dialogContext).no,
-                             style: TextStyle(color: Colors.white),),
-                             color: Colors.lightBlue,
-                             onPressed:(){
-                               Navigator.of(dialogContext).pop(false);
+                         child: materialButton(
+                         nameAction: S.of(dialogContext).no,
+                         function:(){
+                              Navigator.of(dialogContext).pop(false);
                              },
-
+                           ),
                          ),
-                       ),
                      ],
                    ),
                  )

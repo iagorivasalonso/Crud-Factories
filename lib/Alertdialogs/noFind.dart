@@ -1,4 +1,5 @@
 import 'package:crud_factories/Widgets/headAlertDialog.dart';
+import 'package:crud_factories/Widgets/materialButton.dart' show materialButton;
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -48,13 +49,9 @@ Future<bool> noFind(BuildContext context,String stringDialog) async {
                     right: 20,
                     bottom: 15,
                   ),
-                  child: MaterialButton(
-                    color: Colors.lightBlue,
-                    child:  Text(
-                      S.of(dialogContext).acept,
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    onPressed: () {
+                  child: materialButton(
+                    nameAction: S.of(dialogContext).acept,
+                    function: () {
                       Navigator.of(dialogContext).pop(false);
                     },
                   ),

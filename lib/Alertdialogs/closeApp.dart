@@ -3,6 +3,8 @@ import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
 
+import '../Widgets/materialButton.dart';
+
 
 void closeAlert(BuildContext  context) {
 
@@ -46,13 +48,9 @@ void closeAlert(BuildContext  context) {
                       child: Row(
                         children: [
                           Expanded(
-                            child: MaterialButton(
-                              color: Colors.lightBlue,
-                              child: Text(
-                                  S.of(dialogContext).yes,
-                                style: TextStyle(color: Colors.white),
-                              ),
-                              onPressed: () async {
+                            child: materialButton(
+                              nameAction: S.of(context).no,
+                              function: () async {
                                 Navigator.of(dialogContext).pop(false);
                                 await windowManager.destroy();
                               },
@@ -60,14 +58,10 @@ void closeAlert(BuildContext  context) {
                           ),
                           const SizedBox(width: 15),
                           Expanded(
-                            child: MaterialButton(
-                              color: Colors.lightBlue,
-                              child: Text(
-                                  S.of(dialogContext).no,
-                                style: TextStyle(color: Colors.white),
-                              ),
-                              onPressed: () {
-                                Navigator.of(dialogContext).pop(false);
+                            child: materialButton(
+                              nameAction: S.of(context).no,
+                              function: () {
+                                  Navigator.of(dialogContext).pop(false);
                               },
                             ),
                           ),

@@ -1,4 +1,5 @@
 import 'package:crud_factories/Widgets/headAlertDialog.dart';
+import 'package:crud_factories/Widgets/materialButton.dart' show materialButton;
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -52,20 +53,18 @@ Future<FuenteData?> defaultData (BuildContext  context) async {
                               child: Row(
                                 children: [
                                   Expanded(
-                                    child: MaterialButton(
-                                      color: Colors.lightBlue,
-                                      child:  Text(S.of(dialogContext).view_demo,style:  TextStyle(color: Colors.white),),
-                                      onPressed:() async {
+                                    child: materialButton(
+                                      nameAction:S.of(dialogContext).view_demo,
+                                      function:() async {
                                         Navigator.of(dialogContext).pop(FuenteData.defaultData);
                                       },
                                     ),
                                   ),
                                   const SizedBox(width: 15),
                                   Expanded(
-                                    child: MaterialButton(
-                                      color: Colors.lightBlue,
-                                      child:  Text(S.of(dialogContext).load_data,style:  TextStyle(color: Colors.white),),
-                                      onPressed:(){
+                                    child: materialButton(
+                                      nameAction: S.of(dialogContext).load_data,
+                                      function:(){
                                         Navigator.of(dialogContext).pop(FuenteData.newData);
                                       },
                                     ),
