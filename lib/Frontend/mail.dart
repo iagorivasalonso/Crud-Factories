@@ -214,6 +214,7 @@ class _MailFormPageState extends State<MailFormPage> {
            vertical : 10
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
               width: isNotMobile() ? 600 :double.infinity,
