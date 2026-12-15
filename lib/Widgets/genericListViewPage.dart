@@ -1,6 +1,4 @@
 
-
-import 'package:crud_factories/Functions/isNotAndroid.dart' show isNotMobile;
 import 'package:crud_factories/Widgets/dropDownButton.dart' show GenericDropdown;
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -67,6 +65,7 @@ class _GenericListViewPageState<T> extends State<GenericListViewPage<T>> {
       final filtered =
       await widget.onFilter!(selectedFilter ?? '', searchText);
 
+      if (!mounted) return;
       setState(() {
         displayItems = filtered;
       });
@@ -78,17 +77,13 @@ class _GenericListViewPageState<T> extends State<GenericListViewPage<T>> {
 
     List<String> opSearch = [S.of(context).all_male, S.of(context).filter];
 
-     double heightButons = 40;
-     double heightpanel = 150;
-     double heightFilters = heightpanel + heightButons;
+    const heightButons = 40.0;
+    const heightpanel = 158.0;
 
      return LayoutBuilder(
          builder: (context0,constrains) {
-           final height = widget.filters.isNotEmpty
-                          ? constrains.maxHeight -heightFilters
-                          : constrains.maxHeight;
            final width = constrains.maxWidth;
-
+print(width);
            return Column(
              children: [
                if(widget.filters.isNotEmpty)
@@ -128,27 +123,38 @@ class _GenericListViewPageState<T> extends State<GenericListViewPage<T>> {
                ),
                if (opSelected==1)
                Container(
+                   width: double.infinity,
                    height:heightpanel,
                    color: Colors.greenAccent,
                    child: Column(
-                     mainAxisSize: MainAxisSize.min,
                      children: [
                        Material(
                          color: Colors.transparent,
                          child: Padding(
                            padding: const EdgeInsets.only(left: 15.0,top: 10.0),
-                           child: GenericDropdown<String>(
-                             items: widget.filters,
-                             camp: S.of(context).filter,
-                             selectedItem: selectedFilter,
-                             hint: S.of(context).name,
-                             itemLabel: (item) => item,
-                             onChanged: (value) {
-                               setState(() {
-                                 selectedFilter = value;
-                                 _runFilter(searchText);
-                               });
-                             },
+                           child: Material(
+                             color: Colors.transparent,
+                             child: ConstrainedBox(
+                               constraints: const BoxConstraints(
+                                 maxWidth: 290,
+                               ),
+                               child: SizedBox(
+                                 width: 290,
+                                 child: GenericDropdown<String>(
+                                   items: widget.filters,
+                                   camp: S.of(context).filter,
+                                   selectedItem: selectedFilter,
+                                   hint: S.of(context).name,
+                                   itemLabel: (item) => item,
+                                   onChanged: (value) {
+                                     setState(() {
+                                       selectedFilter = value;
+                                       _runFilter(searchText);
+                                     });
+                                   },
+                                 ),
+                               ),
+                             ),
                            ),
                          ),
                        ),
@@ -157,7 +163,7 @@ class _GenericListViewPageState<T> extends State<GenericListViewPage<T>> {
                          child: SizedBox(
                            width: 150,
                            child: Padding(
-                             padding: const EdgeInsets.only(top: 20.0,bottom: 30.0),
+                             padding: const EdgeInsets.only(top: 0, bottom: 2),
                              child: TextField(
                                decoration: InputDecoration(
                                  hintText: S.of(context).search,
@@ -176,47 +182,46 @@ class _GenericListViewPageState<T> extends State<GenericListViewPage<T>> {
                    ),
                  ),
 
-               Container(
-                 decoration: const BoxDecoration(
-                     border: Border(
-                       right: BorderSide(width: 5, color: Colors.grey),
-                     )
-                 ),
-                 height: opSelected == 0 && widget.filters.isNotEmpty
-                         ? height + heightpanel
-                         : height,
-                 child: ListView.builder(
-                   itemCount: displayItems.length,
-                   itemBuilder: (context, index) {
-                     final item = displayItems[index];
-                     return Dismissible(
-                       key: ValueKey(item.hashCode),
-                       background: Container(color: Colors.redAccent),
-                       confirmDismiss: (direction) async {
-                         if (widget.onDelete != null) {
-                           return await widget.onDelete!(item);
-                         }
-                         return false;
-                       },
-                       onDismissed: (_) {
-                         setState(() {
-                           displayItems.removeAt(index);
-                         });
-                       },
-                       child: GestureDetector(
-                         onTap: () async {
-                           if (widget.onTap != null) {
-                             await widget.onTap!(item, index);
+               Expanded(
+                 child: Container(
+                   decoration: const BoxDecoration(
+                       border: Border(
+                         right: BorderSide(width: 5, color: Colors.grey),
+                       )
+                   ),
+                   child: ListView.builder(
+                     itemCount: displayItems.length,
+                     itemBuilder: (context, index) {
+                       final item = displayItems[index];
+                       return Dismissible(
+                         key: ValueKey(item.hashCode),
+                         background: Container(color: Colors.redAccent),
+                         confirmDismiss: (direction) async {
+                           if (widget.onDelete != null) {
+                             return await widget.onDelete!(item);
                            }
-
-                           if (widget.onSelect != null) {
-                             widget.onSelect!(index);
-                           }
+                           return false;
                          },
-                         child: widget.itemBuilder(item, index),
-                       ),
-                     );
-                   },
+                         onDismissed: (_) {
+                           setState(() {
+                             displayItems.removeAt(index);
+                           });
+                         },
+                         child: GestureDetector(
+                           onTap: () async {
+                             if (widget.onTap != null) {
+                               await widget.onTap!(item, index);
+                             }
+
+                             if (widget.onSelect != null) {
+                               widget.onSelect!(index);
+                             }
+                           },
+                           child: widget.itemBuilder(item, index),
+                         ),
+                       );
+                     },
+                   ),
                  ),
                ),
              ],
