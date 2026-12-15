@@ -225,6 +225,10 @@ class _listFactoriesState extends State<listFactories> {
            if(!await context.read<NavigationProvider>().canNavigate(context)) return;
 
            context.read<FactoryProvider>().select(factory);
+
+           if (!isNotMobile()) {
+             context.read<NavigationProvider>().go(AppView.createFactory);
+           }
          },
        );
   }
