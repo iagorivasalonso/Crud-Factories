@@ -124,7 +124,11 @@ Future<bool> _onDelete(BuildContext context,Mail mail) async {
               SizedBox(
                 width: mWidth-mWidthList,
                 child: context.watch<MailProvider>().selected != null
-                       ? MailFormPage()
+                    ? MailFormPage(
+                        key: ValueKey(
+                          context.watch<MailProvider>().selected!.id,
+                        ),
+                      )
                        : const SizedBox.shrink(),
               ),
             ],
@@ -151,8 +155,13 @@ Future<bool> _onDelete(BuildContext context,Mail mail) async {
              ),
          onDelete: (mail) => _onDelete(context, mail),
          onTap: (Mail mail, int index) async {
+
            if (!await context.read<NavigationProvider>().canNavigate(
                context)) return;
+
+           setState(() {
+             selectCard = index;
+           });
 
            context.read<MailProvider>().select(mail);
          },
