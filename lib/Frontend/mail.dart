@@ -18,6 +18,7 @@ import 'package:crud_factories/Widgets/textfield.dart' show defaultTextfield;
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:crud_factories/Backend/Global/controllers/Mail.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../Backend/Feature/Mail/Service/mailConfigurationService.dart';
@@ -207,61 +208,76 @@ class _MailFormPageState extends State<MailFormPage> {
 
     return Align(
       alignment: Alignment.topLeft,
-      child: Column(
-        children: [
-          SizedBox(
-            width: 600,
-            child: Column(
-              children: [
-
-                defaultTextfield(
-                    nameCamp: S.of(context).new_mail,
-                    controllerCamp: controllers.mail,
-                    campOld: mailSelected?.mail ?? '',
-                    context: context
-                ),
-                textfieldPassword(
-                  nameCamp: S.of(context).password,
-                  controllerCamp: controllers.password,
-                  context: context,
-                ),
-                textfieldPassword(
-                  nameCamp: S.of(context).verify_password,
-                  controllerCamp: controllers.passwordVerify!,
-                  context: context,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(
-            width: 700,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 500.0, top: 150.0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      child: Padding(
+        padding:  EdgeInsets.symmetric(
+           horizontal: isNotMobile() ? 0 : 15,
+           vertical : 10
+        ),
+        child: Column(
+          children: [
+            SizedBox(
+              width: isNotMobile() ? 600 :double.infinity,
+              child: Column(
                 children: [
-                  materialButton(
-                    nameAction: action,
-                    function: () => _onSaveMail(
-                        context,
-                        mailSelected,
-                        controllers),
+                  defaultTextfield(
+                      nameCamp: S.of(context).new_mail,
+                      controllerCamp: controllers.mail,
+                      campOld: mailSelected?.mail ?? '',
+                      context: context
                   ),
-                  Padding(
-                      padding: const EdgeInsets.only(left: 20.0),
-                      child: materialButton(
-                        nameAction: action2,
-                        function: () => _onResetMail(
-                            mailSelected,
-                            controllers
-                        ),
-                      )
-                  )
+                  textfieldPassword(
+                    nameCamp: S.of(context).password,
+                    controllerCamp: controllers.password,
+                    context: context,
+                  ),
+                  textfieldPassword(
+                    nameCamp: S.of(context).verify_password,
+                    controllerCamp: controllers.passwordVerify!,
+                    context: context,
+                  ),
                 ],
               ),
             ),
-          )
-        ],
+            SizedBox(
+              width: double.infinity,
+              child: Row(
+                mainAxisAlignment:  isNotMobile()
+                           ? MainAxisAlignment.start
+                           : MainAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding:  EdgeInsets.only(
+                        left: isNotMobile() ? 500.0  : 0,
+                        top: isNotMobile() ? 150.0 : 25,
+                     ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        materialButton(
+                          nameAction: action,
+                          function: () => _onSaveMail(
+                              context,
+                              mailSelected,
+                              controllers),
+                        ),
+                        Padding(
+                            padding: const EdgeInsets.only(left: 20.0),
+                            child: materialButton(
+                              nameAction: action2,
+                              function: () => _onResetMail(
+                                  mailSelected,
+                                  controllers
+                              ),
+                            )
+                        )
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
