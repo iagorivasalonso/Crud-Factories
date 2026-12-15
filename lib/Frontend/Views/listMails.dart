@@ -164,6 +164,10 @@ Future<bool> _onDelete(BuildContext context,Mail mail) async {
            });
 
            context.read<MailProvider>().select(mail);
+
+           if (!isNotMobile()) {
+             context.read<NavigationProvider>().go(AppView.createAddress);
+           }
          },
        );
   }
