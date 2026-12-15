@@ -275,261 +275,340 @@ class _FactoryFromPageState extends State<FactoryFromPage> {
     );
 
 
-    return Container(
-      constraints: BoxConstraints(
-        minHeight: MediaQuery.of(context).size.height,
+    return Padding(
+      padding: EdgeInsets.symmetric(
+          horizontal: isNotMobile() ? 0: 15
       ),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: SizedBox(
-          width: 856,
-          child: Column(
-            children: [
-              defaultTextfield(
-                nameCamp: S.of(context).name,
-                controllerCamp: controllers.name,
-                campOld: factorySelected?.name ?? '',
-                context: context,
-              ),
+      child: Container(
+        constraints: BoxConstraints(
+          minHeight: MediaQuery.of(context).size.height,
+        ),
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: isNotMobile() ? 856 : double.infinity,
+            child: Column(
+              children: [
+                defaultTextfield(
+                  nameCamp: S.of(context).name,
+                  controllerCamp: controllers.name,
+                  campOld: factorySelected?.name ?? '',
+                  context: context,
+                ),
 
-              Padding(
-                padding: const EdgeInsets.only(left: 30.0, top: 20.0, bottom: 30.0),
-                child: layoutVariant(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  items: [
-
-                    Flexible(
-                      child: SizedBox(
-                        width: 600,
-                        child: textfieldCalendar(
-                          context: context,
-                          nameCamp: S.of(context).discharge_date,
-                          campOld: factorySelected?.highDate ?? '',
-                          controllerCamp: controllers.highDate,
+                Padding(
+                  padding: EdgeInsets.only(
+                      left: isNotMobile() ? 30.0 : 0,
+                      top: 20.0,
+                      bottom: 30.0
+                  ),
+                  child: layoutVariant(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    items: [
+                      Flexible(
+                        child: SizedBox(
+                          width: isNotMobile() ? 600 : double.infinity,
+                          child: textfieldCalendar(
+                            context: context,
+                            nameCamp: S.of(context).discharge_date,
+                            campOld: factorySelected?.highDate ?? '',
+                            controllerCamp: controllers.highDate,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(width: 100),
-                    SizedBox(
-                      width: 350,
-                      child: GenericDropdown<Sector>(
-                        items: [
-                          if (!edit)
-                            newSectorOption,
-                          ...context.watch<SectorProvider>().sectors
-                        ],
-                        camp:S.of(context).sector,
-                        selectedItem: selectedSector,
-                        hint:  S.of(context).select,
-                        itemLabel: (sector) => sector.name,
-                        onChanged: (sectorChoose) =>
-                            _onSectorChanged(context, sectorChoose,edit),
-
+                      SizedBox(
+                        width: isNotMobile() ? 100 : 0,
+                        height: isNotMobile() ? 0 : 10,
                       ),
-                    ),
-                  ],
-                ),
-              ),
+                      SizedBox(
+                        width: isNotMobile() ? 350 : double.infinity,
+                        child: GenericDropdown<Sector>(
+                          items: [
+                            if (!edit)
+                              newSectorOption,
+                            ...context.watch<SectorProvider>().sectors
+                          ],
+                          camp:S.of(context).sector,
+                          selectedItem: selectedSector,
+                          hint:  S.of(context).select,
+                          itemLabel: (sector) => sector.name,
+                          onChanged: (sectorChoose) =>
+                              _onSectorChanged(context, sectorChoose,edit),
 
-              headView(
-                  title: S.of(context).contact
-              ),
-
-              layoutVariant(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  items: [
-                    Flexible(
-                      child: defaultTextfield(
-                        nameCamp: S.of(context).phone_1,
-                        controllerCamp: controllers.telephone1,
-                        campOld: factorySelected?.thelephones.isNotEmpty == true
-                            ? factorySelected!.thelephones[0]
-                            : '',
-                        context: context,
+                        ),
                       ),
-                    ),
-
-                    Flexible(
-                      child: defaultTextfield(
-                        nameCamp: S.of(context).phone_2,
-                        controllerCamp: controllers.telephone2,
-                        campOld: (factorySelected?.thelephones.length ?? 0) > 1
-                            ? factorySelected?.thelephones[1] ?? ''
-                            : '',
-                        context: context,
-                      ),
-                    ),
-                  ]
-              ),
-
-              layoutVariant(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  items: [
-                    Flexible(
-                      child: defaultTextfield(
-                        nameCamp: S.of(context).mail,
-                        controllerCamp: controllers.mail,
-                        campOld: factorySelected?.mail ?? '',
-                        context: context,
-                      ),
-                    ),
-
-                    Flexible(
-                      child: defaultTextfield(
-                        nameCamp: S.of(context).web_page,
-                        controllerCamp: controllers.web,
-                        campOld: factorySelected?.web ?? '',
-                        context: context,
-                      ),
-                    ),
-                  ]
-              ),
-
-              defaultTextfield(
-                nameCamp: S.of(context).address,
-                controllerCamp: controllers.address,
-                campOld: factorySelected?.address.fullAddress ?? '',
-                context: context,
-              ),
-              layoutVariant(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  items: [
-                    Flexible(
-                      child: defaultTextfield(
-                        nameCamp: S.of(context).city,
-                        controllerCamp: controllers.city,
-                        campOld: factorySelected?.address.city ?? '',
-                        context: context,
-                      ),
-                    ),
-
-                    Flexible(
-                      child: defaultTextfield(
-                        nameCamp: S.of(context).postal_code,
-                        controllerCamp: controllers.postcode,
-                        campOld : factorySelected?.address.postcode ?? '',
-                        context: context,
-                      ),
-                    ),
-                  ]
-              ),
-
-              Align(
-                alignment: Alignment.topLeft,
-                child: SizedBox(
-                  width: 400,
-                  child: defaultTextfield(
-                    nameCamp: S.of(context).province,
-                    controllerCamp: controllers.province,
-                    campOld: factorySelected?.address.province ?? '',
-                    context: context,
+                    ],
                   ),
                 ),
-              ),
 
+                headView(
+                    title: S.of(context).contact
+                ),
 
-              layoutVariant(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                items: [
-
-                  // TEXTFIELD
-                  Flexible(
-                    child: Align(
-                      alignment: Alignment.topLeft,
-                      child: SizedBox(
-                        height: 120, // 👈 clave para igualar con la lista
+                layoutVariant(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    items: [
+                      Flexible(
                         child: defaultTextfield(
-                          nameCamp: S.of(context).employees,
-                          controllerCamp: controllers.employeeNew,
-                          campOld: '',
+                          nameCamp: S.of(context).phone_1,
+                          controllerCamp: controllers.telephone1,
+                          campOld: factorySelected?.thelephones.isNotEmpty == true
+                              ? factorySelected!.thelephones[0]
+                              : '',
                           context: context,
                         ),
                       ),
-                    ),
-                  ),
 
-                  // BOTONES (uno debajo del otro)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 70.0,right: 20.0), // 👈 baja los botones
-                    child: SizedBox(
-                      width: 50,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          materialButton(
-                            icon: const Icon(Icons.add),
-                            function: () => _addEmplepoye(context, controllers, factoryId),
-                          ),
-                          const SizedBox(height: 12),
-                          materialButton(
-                            icon: const Icon(Icons.delete),
-                            function: () => _deleteEmplepoye(context),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  // LISTA
-                  Flexible(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 50.0),
-                      child: SizedBox(
-                        height: 170,
-                        child: Container(
-                          width: 250,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: ContactList(
-                            contacsCurrent:employees,
-                            selected: selectedEmployee,
-                            onSelect: (e) {
-                              setState(() => selectedEmployee = e);
-                            },
-                          ),
+                      Flexible(
+                        child: defaultTextfield(
+                          nameCamp: S.of(context).phone_2,
+                          controllerCamp: controllers.telephone2,
+                          campOld: (factorySelected?.thelephones.length ?? 0) > 1
+                              ? factorySelected?.thelephones[1] ?? ''
+                              : '',
+                          context: context,
                         ),
                       ),
+                    ]
+                ),
+
+                layoutVariant(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    items: [
+                      Flexible(
+                        child: defaultTextfield(
+                          nameCamp: S.of(context).mail,
+                          controllerCamp: controllers.mail,
+                          campOld: factorySelected?.mail ?? '',
+                          context: context,
+                        ),
+                      ),
+
+                      Flexible(
+                        child: defaultTextfield(
+                          nameCamp: S.of(context).web_page,
+                          controllerCamp: controllers.web,
+                          campOld: factorySelected?.web ?? '',
+                          context: context,
+                        ),
+                      ),
+                    ]
+                ),
+
+                defaultTextfield(
+                  nameCamp: S.of(context).address,
+                  controllerCamp: controllers.address,
+                  campOld: factorySelected?.address.fullAddress ?? '',
+                  context: context,
+                ),
+                layoutVariant(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    items: [
+                      Flexible(
+                        child: defaultTextfield(
+                          nameCamp: S.of(context).city,
+                          controllerCamp: controllers.city,
+                          campOld: factorySelected?.address.city ?? '',
+                          context: context,
+                        ),
+                      ),
+
+                      Flexible(
+                        child: defaultTextfield(
+                          nameCamp: S.of(context).postal_code,
+                          controllerCamp: controllers.postcode,
+                          campOld : factorySelected?.address.postcode ?? '',
+                          context: context,
+                        ),
+                      ),
+                    ]
+                ),
+
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: SizedBox(
+                    width: isNotMobile() ? 400 : double.infinity,
+                    child: defaultTextfield(
+                      nameCamp: S.of(context).province,
+                      controllerCamp: controllers.province,
+                      campOld: factorySelected?.address.province ?? '',
+                      context: context,
                     ),
                   ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 500.0, top:100.0,bottom: 20.0),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    materialButton(
-                        nameAction: action,
-                        function: () =>_onSaveFactory(
-                            context,
-                            factorySelected,
-                            controllers,
-                            factoryId
-                        )
-                    ),
-
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20.0),
-                      child: materialButton(
-                        nameAction: action2,
-                        function: () =>
-                            _onResetFactory(
-                              context,
-                              controllers,
-                              factorySelected,
-                            ),
-                      ),
-                    ),
-                  ],
                 ),
-              ),
-            ],
+
+
+
+                isNotMobile()
+                    ? _buildDesktopEmployees(
+                              employees:employees,
+                              factoryId: factoryId
+                        )
+                    : _buildMobileEmployees(
+                           employees:employees,
+                           factoryId: factoryId
+                      ),
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: isNotMobile() ? 500 : 0,
+                    top: isNotMobile() ? 100 : 25,
+                    bottom: 20,
+                  ),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Row(
+                      mainAxisAlignment: isNotMobile()
+                                    ? MainAxisAlignment.start
+                                    : MainAxisAlignment.center,
+                      children: [
+                        materialButton(
+                            nameAction: action,
+                            function: () =>_onSaveFactory(
+                                context,
+                                factorySelected,
+                                controllers,
+                                factoryId
+                            )
+                        ),
+
+                        Padding(
+                          padding: const EdgeInsets.only(left: 20.0),
+                          child: materialButton(
+                            nameAction: action2,
+                            function: () =>
+                                _onResetFactory(
+                                  context,
+                                  controllers,
+                                  factorySelected,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  Widget _buildDesktopEmployees({required List<Empleoyee> employees, required String factoryId}) {
+
+    return layoutVariant(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      items: [
+
+        // TEXTFIELD
+        Flexible(
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              height: 120, // 👈 clave para igualar con la lista
+              child: defaultTextfield(
+                nameCamp: S.of(context).employees,
+                controllerCamp: controllers.employeeNew,
+                campOld: '',
+                context: context,
+              ),
+            ),
+          ),
+        ),
+
+        // BOTONES (uno debajo del otro)
+        Padding(
+          padding: const EdgeInsets.only(top: 70.0,right: 20.0), // 👈 baja los botones
+          child: SizedBox(
+            width: 50,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                materialButton(
+                  icon: const Icon(Icons.add),
+                  function: () => _addEmplepoye(context, controllers, factoryId),
+                ),
+                const SizedBox(height: 12),
+                materialButton(
+                  icon: const Icon(Icons.delete),
+                  function: () => _deleteEmplepoye(context),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        // LISTA
+        Flexible(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 50.0),
+            child: SizedBox(
+              height: 170,
+              child: Container(
+                width: 250,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: ContactList(
+                  contacsCurrent:employees,
+                  selected: selectedEmployee,
+                  onSelect: (e) {
+                    setState(() => selectedEmployee = e);
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMobileEmployees({required List<Empleoyee> employees, required String factoryId}) {
+
+     return Column(
+       children: [
+          //TEXTFIELD
+         defaultTextfield(
+           nameCamp: S.of(context).employees,
+           controllerCamp: controllers.employeeNew,
+           campOld: '',
+           context: context,
+         ),
+
+         const SizedBox( height: 10),
+
+         // BOTONES
+          Row(
+             mainAxisAlignment: MainAxisAlignment.center,
+             children: [
+               materialButton(
+                 icon: const Icon(Icons.add),
+                 function: () => _addEmplepoye(context, controllers, factoryId),
+               ),
+               const SizedBox(width: 12),
+               materialButton(
+                 icon: const Icon(Icons.delete),
+                 function: () => _deleteEmplepoye(context),
+               ),
+             ],
+           ),
+
+         SizedBox(
+            width: double.infinity,
+            height: 170,
+            child: ContactList(
+              contacsCurrent:employees,
+              selected: selectedEmployee,
+              onSelect: (e) {
+                setState(() => selectedEmployee = e);
+              },
+            ),
+         )
+       ],
+     );
   }
   void loadSelectedFactory(Factory factory) {
     controllers.name.text = factory.name;
@@ -811,5 +890,6 @@ class _FactoryFromPageState extends State<FactoryFromPage> {
 
     return (maxId + 1).toString();
   }
+
 }
 
