@@ -27,7 +27,7 @@ import '../Widgets/loadingOverlay.dart';
 import '../Widgets/materialButton.dart';
 
 class MailFormPage extends StatefulWidget {
-  MailFormPage();
+  const MailFormPage({super.key});
 
   State<MailFormPage> createState() => _MailFormPageState();
 }
