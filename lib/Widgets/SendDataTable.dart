@@ -4,6 +4,7 @@ import 'package:crud_factories/Backend/Providers/SectorProvider.dart';
 import 'package:crud_factories/Functions/isNotAndroid.dart' show isNotMobile;
 import 'package:crud_factories/Functions/manageState.dart' show manageState;
 import 'package:crud_factories/Objects/LineSend.dart' show LineSendState;
+import 'package:crud_factories/Widgets/genericStateDropdown.dart' show genericStsateDropdown;
 import 'package:crud_factories/generated/l10n.dart' show S;
 import 'package:fluent_ui/fluent_ui.dart' hide Checkbox;
 import 'package:flutter/material.dart' hide Scrollbar;
@@ -11,7 +12,7 @@ import 'package:provider/provider.dart';
 
 import '../Objects/Sector.dart';
 
-class customDataTable extends StatelessWidget {
+class SendDataTable extends StatelessWidget {
 
   final ScrollController scrollController;
 
@@ -31,7 +32,7 @@ class customDataTable extends StatelessWidget {
 
   SendFilter? filter;
 
-  customDataTable({
+  SendDataTable({
     super.key,
     required this.scrollController,
     required this.showSectorColumn,
@@ -184,23 +185,15 @@ class customDataTable extends StatelessWidget {
           ),
 
           DataCell(
-            DropdownButtonFormField<LineSendState>(
+            genericStsateDropdown(
+              context: context,
               value: line.state,
-              items: LineSendState.values
-                  .map((s) => DropdownMenuItem(
-                value: s,
-                child: Text(
-                  manageState.seeLanguage(context, s.name),
-                ),
-              ))
-                  .toList(),
               onChanged: (value) {
-                if (value != null) {
-                  line.state = value;
-                  onStateChanged(index, value);
-                }
+                line.state = value;
+                onStateChanged(index,value);
               },
             ),
+
           ),
 
           if (isCreateMode)
