@@ -8,11 +8,12 @@ Widget genericCheckbox({
 }) {
   return LayoutBuilder(
     builder: (context, constrains) {
+
       return Padding(
         padding: const EdgeInsets.only(top: 10.0),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
                 Checkbox(
                   value: value,
@@ -23,12 +24,10 @@ Widget genericCheckbox({
                     vertical: -4,
                   ),
                 ),
-                const SizedBox(width: 4),
-                if(constrains.maxWidth > 300)...[
-                  Flexible(
-                      child: Text(text)
-                  ),
-                ]
+                const SizedBox(width: 2),
+
+            if (constrains.maxWidth >= 142)
+              Text(text),
 
           ],
         ),
