@@ -11,25 +11,25 @@ class manageState {
 
       String state = localizations.pending;
 
-           if (option == localizations.prepared || option =="prepared") {
-               state = localizations.prepared;
-            } else if (option == localizations.sent || option =="sent") {
-              state = localizations.sent;
-            } else if (option == localizations.in_progress || option =="in_progress") {
-              state = localizations.in_progress;
-            } else if (option == localizations.returned || option =="returned") {
-              state = localizations.returned;
-            } else if (option == localizations.he_responded  || option =="has_responded") {
-              state = localizations.he_responded;
-            } else {
+              if (option == localizations.pending || option == "pending") {
+                state = localizations.pending;
+              } else if (option == localizations.prepared || option == "prepared") {
+                state = localizations.prepared;
+              } else if (option == localizations.sent || option == "sent") {
+                state = localizations.sent;
+              } else if (option == localizations.in_progress || option == "in_progress") {
+                state = localizations.in_progress;
+              } else if (option == localizations.returned || option == "returned") {
+                state = localizations.returned;
+              } else if (option == localizations.he_responded || option == "has_responded") {
+                state = localizations.he_responded;
+              }
               return state;
-            }
-            return state;
           }
 
   static LineSendState stringToState(String value) {
     switch (value.trim().toLowerCase()) {
-      case "preparad":
+      case "prepared":
         return LineSendState.prepared;
       case "pending":
         return LineSendState.pending;
@@ -39,7 +39,7 @@ class manageState {
         return LineSendState.in_progress;
       case "returned":
         return LineSendState.returned;
-      case "has_returned":
+      case "has_responded":
         return LineSendState.has_responded;
       default:
         return LineSendState.prepared;
