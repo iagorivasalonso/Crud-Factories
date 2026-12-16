@@ -8,9 +8,10 @@ import 'package:crud_factories/Backend/Providers/filterProvider.dart';
 import 'package:crud_factories/Functions/isNotAndroid.dart' show isNotMobile;
 import 'package:crud_factories/Objects/LineSend.dart';
 import 'package:crud_factories/Objects/Sector.dart';
-import 'package:crud_factories/Widgets/CustomDataTable.dart';
+import 'package:crud_factories/Widgets/SendDataTable.dart';
 import 'package:crud_factories/Widgets/headView.dart' show headView;
 import 'package:crud_factories/Widgets/headViewsAndroid.dart';
+import 'package:crud_factories/Widgets/targetSend.dart';
 import 'package:crud_factories/Widgets/textfield.dart';
 import 'package:crud_factories/generated/l10n.dart';
 import 'package:crud_factories/helpers/localization_helper.dart';
@@ -303,100 +304,121 @@ class _SendFromPageState extends State<SendFromPage> {
 
        }) {
 
-    return Container(
-         constraints: BoxConstraints(
-                 minHeight: MediaQuery.of(context).size.height,
-             ),
-             child: Align(
-                   alignment: Alignment.topLeft,
-                      child: SizedBox(
-                         width: 980,
-                         child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: 500,
-                                  child: edit == false
-                                      ? textfieldCalendar(
-                                            context: context,
-                                            nameCamp: S.of(context).date,
-                                            controllerCamp: controllerSearchSend,
-                                       )
-                                      :defaultTextfield(
-                                               nameCamp: widget.filter == SendFilter.date
-                                                 ? S.of(context).date
-                                                 : S.of(context).company,
-                                               controllerCamp: controllerSearchSend,
-                                               context: context
-                                  ),
-                                ),
-
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 35.0, top: 15.0),
-                                  child: SizedBox(
-                                    width: 300,
-                                    height: 50,
+    return Padding(
+      padding:  EdgeInsets.symmetric(
+          horizontal: isNotMobile() ? 0 : 35,
+          vertical : 10
+      ),
+      child: Container(
+           constraints: BoxConstraints(
+                   minHeight: MediaQuery.of(context).size.height,
+               ),
+               child: Align(
+                     alignment: Alignment.topLeft,
+                        child: SizedBox(
+                           width: 980,
+                           child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: 500,
                                     child: edit == false
-                                        ? GenericDropdown<Sector>(
-                                               items: sectorsWithFactories,
-                                               camp: S.of(context).sector,
-                                               opDefault: S.of(context).all_male,
-                                               selectedItem: selectedSector,
-                                               hint: S.of(context).sector,
-                                               itemLabel: (sector) => sector.name,
-                                               onChanged: (sectorChoose) =>
-                                                  _onSectorChanged(context, sectorChoose),
-                                        )
-                                        : Padding(
-                                      padding: const EdgeInsets.only(left: 30.0, top: 30.0),
-                                      child: Text(titleSector,
-                                        style: TextStyle(fontWeight: FontWeight.bold),),
+                                        ? textfieldCalendar(
+                                              context: context,
+                                              nameCamp: S.of(context).date,
+                                              controllerCamp: controllerSearchSend,
+                                         )
+                                        :defaultTextfield(
+                                                 nameCamp: widget.filter == SendFilter.date
+                                                   ? S.of(context).date
+                                                   : S.of(context).company,
+                                                 controllerCamp: controllerSearchSend,
+                                                 context: context
                                     ),
                                   ),
-                                ),
 
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 50.0, top: 30.0, bottom: 50.0),
-                                  child: isNotMobile()
-                                     ? _buildDesktopTable(
-                                             editable:edit,
-                                             messageResult: messageResult
-                                       )
-                                     : _buildMobileTable(
-                                            editable: edit,
-                                            messageResult: messageResult
-                                  ),
-                                ),
-
-                                const SizedBox(height: 20,),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 40.0),
-                                  child: Row(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 750.0),
-                                        child: materialButton(
-                                          nameAction: action1,
-                                          function: () => _onSaveSend(),
-                                        ),
+                                  Padding(
+                                    padding:  EdgeInsets.only(
+                                        left: isNotMobile() ? 35.0 : 0,
+                                        top: 15.0
+                                    ),
+                                    child: SizedBox(
+                                      width: 300,
+                                      height: isNotMobile() ? 50 : 100,
+                                      child: edit == false
+                                          ? GenericDropdown<Sector>(
+                                                 items: sectorsWithFactories,
+                                                 camp: S.of(context).sector,
+                                                 opDefault: S.of(context).all_male,
+                                                 selectedItem: selectedSector,
+                                                 hint: S.of(context).sector,
+                                                 itemLabel: (sector) => sector.name,
+                                                 onChanged: (sectorChoose) =>
+                                                    _onSectorChanged(context, sectorChoose),
+                                          )
+                                          : Padding(
+                                        padding: const EdgeInsets.only(left: 30.0, top: 30.0),
+                                        child: Text(titleSector,
+                                          style: TextStyle(fontWeight: FontWeight.bold),),
                                       ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 20.0),
-                                        child: materialButton(
-                                            nameAction: action2,
-                                            function: () => _onResetSend()
-                                        ),
-                                      )
-                                    ],
+                                    ),
                                   ),
-                                ),
-                              ]
+
+                                  Padding(
+                                    padding:  EdgeInsets.only(
+                                        left: isNotMobile() ? 50.0 : 0,
+                                        top: 30.0,
+                                        bottom: 50.0),
+                                    child: isNotMobile()
+                                       ? _buildDesktopTable(
+                                               editable:edit,
+                                               messageResult: messageResult
+                                         )
+                                       : _buildMobileTable(
+                                              editable: edit,
+                                              messageResult: messageResult
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20,),
+                                  SizedBox(
+                                    width: double.infinity,
+                                    child: Row(
+                                      mainAxisAlignment:  isNotMobile()
+                                          ? MainAxisAlignment.start
+                                          : MainAxisAlignment.center,
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                              left: isNotMobile() ?  620.0 : 0,
+                                              top: isNotMobile() ? 80.0: 25),
+                                          child: Row(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              materialButton(
+                                                  nameAction: action1,
+                                                  function: () => _onSaveSend()
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(left: 20.0),
+                                                child: materialButton(
+                                                    nameAction: action2,
+                                                    function: () => _onResetSend()
+                                                ),
+
+                                              ),
+
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                ]
+                            ),
                           ),
-                        ),
-                      )
-                  );
+                        )
+                    ),
+    );
 }
 
 Widget _buildDesktopTable({
@@ -410,7 +432,7 @@ Widget _buildDesktopTable({
           child: editable == false
               ? Consumer<SendFromViewModel>(
             builder: (context, vm, _) {
-              return customDataTable(
+              return SendDataTable(
                 key: const ValueKey("new"),
                 scrollController: verticalScrollTable,
                 isCreateMode: true,
@@ -422,9 +444,7 @@ Widget _buildDesktopTable({
                 },
       
                 onSendChanged: (i, value) {
-                  context
-                      .read<EditStateProvider>()
-                      .markChanged();
+                  context.read<EditStateProvider>().markChanged();
                   vm.toggleSend(i, value);
                 },
       
@@ -442,7 +462,7 @@ Widget _buildDesktopTable({
           )
               : Consumer<SendFromViewModel>(
             builder: (context, vm, _) {
-              return customDataTable(
+              return SendDataTable(
                 key: const ValueKey("edit"),
                 scrollController: verticalScrollTable,
                 isCreateMode: false,
@@ -492,9 +512,70 @@ Widget _buildDesktopTable({
   Widget _buildMobileTable({
     required bool editable,
     required String messageResult
-  }) {
-     return Text(messageResult);
+     }) {
+
+     final providerLines = context.read<LineSendProvider>();
+
+     return Consumer<SendFromViewModel>(
+         builder: (context, vm, _) {
+               return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ListView.separated(
+                        shrinkWrap: true,
+                        primary: false,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: vm.controllers.length ,
+                        separatorBuilder: (_,__) => const SizedBox(height: 12,),
+                        itemBuilder: (context, index){
+
+                            final line = vm.controllers[index];
+
+                            final selected = index < vm.send.length
+                                ? vm.send[index]
+                                : false;
+
+                            return targetSend(
+                                context: context,
+                                line: line,
+                                selectLine: selected,
+                                editable: editable,
+                                onSendChanged: (value) {
+                                       context.read<EditStateProvider>().markChanged();
+
+                                        vm.toggleSend(index, value ?? false);
+                                  },
+                                onStateChanged: (value) {
+                                        context.read<EditStateProvider>().markChanged();
+
+                                        providerLines.updateLines(
+                                          line.id,
+                                          state: value.name,
+                                        );
+                                  },
+                                onObservationChanged: (value) {
+
+                                        context.read<EditStateProvider>().markChanged();
+
+                                       if (editable) {
+                                            providerLines.updateLines(
+                                                 line.id,
+                                                 observations: value,
+                                            );
+                                       }
+                                }
+                            );
+                        },
+                    ),
+                    const SizedBox(height: 15,),
+                    Text(messageResult),
+
+                  ],
+               );
+         }
+     );
   }
+  
   void _onSectorChanged(BuildContext context, Sector? sectorChoose) {
     if (sectorChoose != null) {
       context.read<SendFromViewModel>()
