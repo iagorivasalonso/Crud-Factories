@@ -42,10 +42,14 @@ class LineSendProvider extends ChangeNotifier {
 
   SendFilter selectedFilter = SendFilter.date;
 
+  List<LineSend> selectedLines = [];
+  String? selectedCamp;
+  SendFilter? selectedSendFilter;
+
   List<LineSend> get LineSends => List.unmodifiable(_linesSends);
 
   Set<String> modifiedIds = {};
-
+  int selectionVersion = 0;
 
 
   // =========================
@@ -218,6 +222,36 @@ class LineSendProvider extends ChangeNotifier {
 
   void changeFilter(SendFilter filter) {
     selectedFilter = filter;
+    notifyListeners();
+  }
+
+  // =========================
+  // SELECT lINES
+  // =========================
+
+  void selectShipment ({
+    required List<LineSend> lines,
+    required String camp,
+    required SendFilter filter,
+     }) {
+
+       selectedLines = List.unmodifiable(lines);
+       selectedCamp = camp;
+       selectedSendFilter = filter;
+
+       selectionVersion++;
+
+       notifyListeners();
+   }
+
+  // =========================
+  // CLEAR lINES
+  // =========================
+
+  void clearSelectedShipment() {
+    selectedLines = [];
+    selectedCamp = null;
+    selectedSendFilter = null;
     notifyListeners();
   }
 
