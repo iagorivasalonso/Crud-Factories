@@ -27,18 +27,7 @@ import '../Widgets/textfieldCalendar.dart';
 
 class SendFromPage extends StatefulWidget {
 
- final List<LineSend> lines;
- final String? selectCamp;
- final SendFilter? filter;
- final int? select;
-
-  SendFromPage({
-    super.key,
-    this.lines = const [],
-    this.filter,
-    this.selectCamp,
-    this.select, required
-  });
+  const SendFromPage({super.key});
 
   @override
   State<SendFromPage> createState() => _SendFromPageState();
@@ -53,6 +42,7 @@ class _SendFromPageState extends State<SendFromPage> {
 
 
   bool all_sectors = false;
+  late LineSendProvider providerLines;
 
   String text = "";
 
@@ -60,48 +50,60 @@ class _SendFromPageState extends State<SendFromPage> {
   void initState() {
     super.initState();
 
-
     vm = context.read<SendFromViewModel>();
 
+    providerLines = context.read<LineSendProvider>();
+    _lastSelectionVersion = providerLines.selectionVersion;
+    providerLines.addListener(_onShipmentChanged);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final isEditing = widget.lines.isNotEmpty;
+      if (!mounted) return;
+
+      final lines = providerLines.selectedLines;
+      final filter = providerLines.selectedSendFilter;
+
+      final isEditing = lines.isNotEmpty;
 
       vm.init(
         isEditing: isEditing,
-        lines: widget.lines,
+        lines: lines,
       );
 
-      if (widget.lines.isNotEmpty) {
-        text = widget.filter == SendFilter.date
-            ? widget.lines.first.date
-            : widget.lines.first.factory;
+      if (isEditing) {
+        text = filter == SendFilter.date
+            ? lines.first.date
+            : lines.first.factory;
 
         controllerSearchSend.text = text;
-
-        vm.viewLines(widget.lines, text, widget.filter);
+        vm.viewLines(lines, text, filter);
       }
     });
   }
 
-  @override
-  void didUpdateWidget(covariant SendFromPage oldWidget) {
-    super.didUpdateWidget(oldWidget);
+  void _onShipmentChanged() {
+    if (!mounted) return;
 
-    if (oldWidget.lines != widget.lines ||
-        oldWidget.filter != widget.filter) {
-      if (widget.lines.isNotEmpty) {
-        final text = widget.filter == SendFilter.date
-            ? widget.lines.first.date
-            : widget.lines.first.factory;
+    if (_lastSelectionVersion == providerLines.selectionVersion) return;
 
-        controllerSearchSend.text = text;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
-            vm.viewLines(widget.lines, text, widget.filter);
-          }
-        });
+    _lastSelectionVersion = providerLines.selectionVersion;
+
+
+    final lines = providerLines.selectedLines;
+    final filter = providerLines.selectedSendFilter;
+
+    if (lines.isEmpty) return;
+
+     text = filter == SendFilter.date
+        ? lines.first.date
+        : lines.first.factory;
+
+    controllerSearchSend.text = text;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        vm.viewLines(lines, text, filter);
       }
-    }
+    });
   }
 
   @override
@@ -110,12 +112,17 @@ class _SendFromPageState extends State<SendFromPage> {
     verticalScroll.dispose();
     verticalScrollTable.dispose();
 
+    providerLines.removeListener(_onShipmentChanged);
+
+    controllerSearchSend.dispose();
+
     super.dispose();
   }
 
   TextEditingController controllerSearchSend = TextEditingController();
 
   late SendFromViewModel vm;
+  int _lastSelectionVersion = -1;
 
 
   @override
@@ -124,7 +131,10 @@ class _SendFromPageState extends State<SendFromPage> {
     final vm = context.watch<SendFromViewModel>();
     final providerLines = context.watch<LineSendProvider>();
 
-    final isEditing = widget.lines.isNotEmpty;
+    final isEditing = providerLines.selectedLines.isNotEmpty;
+
+    final lines = providerLines.selectedLines;
+    final filter = providerLines.selectedSendFilter;
 
     final title = isEditing
         ? S.of(context).edit
@@ -164,11 +174,11 @@ class _SendFromPageState extends State<SendFromPage> {
       final sectorId = context.watch<FilterProvider>().sectorId;
 
       if (sectorId == "0") {
-        all_sectors = widget.filter == SendFilter.date
+        all_sectors = filter == SendFilter.date
             ? true
             : false;
 
-        titleSector = widget.filter == SendFilter.date
+        titleSector = filter == SendFilter.date
             ? S.of(context).all_sectors
             : S.of(context).list_of_sends;
       }
@@ -179,14 +189,14 @@ class _SendFromPageState extends State<SendFromPage> {
                 (s) => s.id == sectorId
         );
 
-        titleSector = widget.filter == SendFilter.date
+        titleSector = filter == SendFilter.date
             ? '${S.of(context).sector_of} ${sectorSelected.name}'
             : S.of(context).list_of_sends;
       }
 
-      final lines = widget.lines;
 
-      messageResult = widget.filter == SendFilter.date
+
+      messageResult = filter == SendFilter.date
           ? LocalizationHelper.sendsDay(context, lines.length)
           : LocalizationHelper.sendsDay(context, lines.length);
     }
@@ -244,6 +254,7 @@ class _SendFromPageState extends State<SendFromPage> {
                                   headView(title: title1),
                                   _buildContent(
                                       edit: isEditing,
+                                      filter:filter,
                                       titleSector: titleSector,
                                       selectedSector: selectedSector,
                                       sectorsWithFactories: sectorsWithFactories,
@@ -280,6 +291,7 @@ class _SendFromPageState extends State<SendFromPage> {
                              scrollDirection: Axis.vertical,
                              child: _buildContent(
                                    edit: isEditing,
+                                   filter:filter,
                                    titleSector: titleSector,
                                    selectedSector: selectedSector,
                                    sectorsWithFactories: sectorsWithFactories,
@@ -295,6 +307,7 @@ class _SendFromPageState extends State<SendFromPage> {
 
   Widget _buildContent({
       required bool edit,
+      SendFilter? filter,
       required String titleSector,
       required Sector? selectedSector,
       required List <Sector> sectorsWithFactories,
@@ -329,7 +342,7 @@ class _SendFromPageState extends State<SendFromPage> {
                                               controllerCamp: controllerSearchSend,
                                          )
                                         :defaultTextfield(
-                                                 nameCamp: widget.filter == SendFilter.date
+                                                 nameCamp: filter == SendFilter.date
                                                    ? S.of(context).date
                                                    : S.of(context).company,
                                                  controllerCamp: controllerSearchSend,
@@ -367,15 +380,17 @@ class _SendFromPageState extends State<SendFromPage> {
                                   Padding(
                                     padding:  EdgeInsets.only(
                                         left: isNotMobile() ? 50.0 : 0,
-                                        top: 30.0,
+                                        top: isNotMobile() ? 30.0 : 0,
                                         bottom: 50.0),
                                     child: isNotMobile()
                                        ? _buildDesktopTable(
                                                editable:edit,
-                                               messageResult: messageResult
+                                               filter:filter,
+                                                messageResult: messageResult
                                          )
                                        : _buildMobileTable(
                                               editable: edit,
+                                              filter:filter,
                                               messageResult: messageResult
                                     ),
                                   ),
@@ -423,7 +438,8 @@ class _SendFromPageState extends State<SendFromPage> {
 
 Widget _buildDesktopTable({
   required bool editable,
-  required String messageResult
+  required String messageResult,
+  SendFilter? filter
 }) {
 
   final providerLines = context.read<LineSendProvider>();
@@ -467,7 +483,7 @@ Widget _buildDesktopTable({
                 scrollController: verticalScrollTable,
                 isCreateMode: false,
                 showSectorColumn: all_sectors,
-                filter: widget.filter,
+                filter: filter,
                 lines: vm.controllers,
                 sendValues: vm.send,
                 onObservationChanged: (index, value) {
@@ -511,7 +527,8 @@ Widget _buildDesktopTable({
 
   Widget _buildMobileTable({
     required bool editable,
-    required String messageResult
+    required String messageResult,
+    required SendFilter? filter
      }) {
 
      final providerLines = context.read<LineSendProvider>();
@@ -538,6 +555,7 @@ Widget _buildDesktopTable({
                             return targetSend(
                                 context: context,
                                 line: line,
+                                filter: filter,
                                 selectLine: selected,
                                 editable: editable,
                                 onSendChanged: (value) {
@@ -590,8 +608,9 @@ Widget _buildDesktopTable({
   }
 
   Future<void> _onSaveSend() async {
-    final isEditing = widget.lines.isNotEmpty;
+
     final providerLines = context.read<LineSendProvider>();
+    final isEditing = providerLines.selectedLines.isNotEmpty;
 
     if (!isEditing) {
       final lines = <LineSend>[];
@@ -673,13 +692,17 @@ Widget _buildDesktopTable({
   }
 
   Future<void> _onResetSend() async {
-    final isEditing = widget.lines.isNotEmpty;
+
+    final lines = providerLines.selectedLines;
+    final filter = providerLines.selectedSendFilter;
+
+    final isEditing = lines.isNotEmpty;
 
     if (!isEditing) {
       vm.reset();
     }
     else {
-      vm.viewLines(vm.originalLines, text, widget.filter);
+      vm.viewLines(vm.originalLines, text, filter);
     }
 
     context.read<EditStateProvider>().clear();

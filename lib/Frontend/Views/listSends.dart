@@ -35,14 +35,17 @@ class _listSendsState extends State<listSends> {
   void initState() {
     super.initState();
 
-        final providerLines = context.read<LineSendProvider>();
-        final sectorId = context.read<FilterProvider>().sectorId;
-        final displayLines = providerLines.displayLines(sectorId: sectorId);
+     if(isNotMobile())
+     {
+       final providerLines = context.read<LineSendProvider>();
+       final sectorId = context.read<FilterProvider>().sectorId;
+       final displayLines = providerLines.displayLines(sectorId: sectorId);
 
-        if(displayLines.isNotEmpty)
-        {
-           _selectSend(providerLines, 0, displayLines.first);
-        }
+       if(displayLines.isNotEmpty)
+       {
+         _selectSend(providerLines, 0, displayLines.first);
+       }
+     }
 
   }
 
@@ -51,7 +54,7 @@ class _listSendsState extends State<listSends> {
 
      final providerLines = context.read<LineSendProvider>();
 
-     _selectSend(providerLines, index, send);
+     await  _selectSend(providerLines, index, send);
 
      if (selectedLines.isEmpty) {
        await noCategory(context, S.of(context).lines);
@@ -59,28 +62,42 @@ class _listSendsState extends State<listSends> {
      }
    }
 
-   void _selectSend (LineSendProvider current, int index, cardSend send) async {
+   Future<void> _selectSend (LineSendProvider current, int index, cardSend send) async {
 
      if(!await context.read<NavigationProvider>().canNavigate(context)) return;
      if (!mounted) return;
 
      final sectorId = context.read<FilterProvider>().sectorId;
 
+     final camps = current.selectedFilter == SendFilter.date
+         ? send.description
+         : send.title;
+
+     final linesForSelection  = current.getLines(
+       sectorId: sectorId,
+       date: current.selectedFilter == SendFilter.date
+           ? send.description
+           : null,
+       factory: current.selectedFilter == SendFilter.company
+           ? send.title
+           : null,
+     );
+
      setState(() {
        selectCard = index;
-       selectCamp = current.selectedFilter == SendFilter.date
-           ? send.description
-           : send.title;
-
-       selectedLines = current.getLines(sectorId: sectorId,
-         date: current.selectedFilter == SendFilter.date
-             ? send.description
-             : null,
-         factory: current.selectedFilter == SendFilter.company
-             ? send.title
-             : null,
-       );
+       selectCamp = camps;
+       selectedLines = linesForSelection;
      });
+
+     current.selectShipment(
+       lines: linesForSelection,
+       camp: camps,
+       filter: current.selectedFilter,
+     );
+
+     if (!isNotMobile()) {
+       context.read<NavigationProvider>().go(AppView.createShipment);
+     }
    }
 
    Future<List<cardSend>> _sendFilter(String filter, String search) async {
@@ -228,12 +245,7 @@ class _listSendsState extends State<listSends> {
                           width: mWidth - mWidthList,
                           child: selectedLines.isEmpty
                               ? const SizedBox()
-                              : SendFromPage(
-                                   lines: selectedLines,
-                                   filter:  providerLines.selectedFilter,
-                                   selectCamp:  selectCamp,
-                                   select: 0,
-                                ),
+                              : SendFromPage(),
                         ),
                   ],
             )
