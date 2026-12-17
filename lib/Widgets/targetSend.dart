@@ -1,5 +1,6 @@
 
 import 'package:crud_factories/Backend/Global/controllers/LineSend.dart';
+import 'package:crud_factories/Backend/Providers/LineSendProvider.dart';
 import 'package:crud_factories/Objects/LineSend.dart';
 import 'package:crud_factories/Widgets/genericCheckbox.dart' show genericCheckbox;
 import 'package:crud_factories/Widgets/genericStateDropdown.dart';
@@ -13,10 +14,15 @@ Widget targetSend ({
   required LineSendController line,
   required bool selectLine,
   required bool editable,
+  required SendFilter? filter,
   required Function(bool?) onSendChanged,
   required ValueChanged<LineSendState> onStateChanged,
   required ValueChanged<String> onObservationChanged,
 }){
+
+  String campKey = filter == SendFilter.date
+                  ? line.factory
+                  : line.date ;
      return Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -37,7 +43,7 @@ Widget targetSend ({
                Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                  children: [
-                   Text(line.factory),
+                   Text(campKey),
                    if(!editable)
                    Flexible(
                      child: genericCheckbox(
