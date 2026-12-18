@@ -172,6 +172,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm_delete_sector": MessageLookupByLibrary.simpleMessage(
       "¿Seguro que quieres eliminar este sector?",
     ),
+    "confirm_exit_application": MessageLookupByLibrary.simpleMessage(
+      "¿Desea salir de la aplicación?",
+    ),
     "connect": MessageLookupByLibrary.simpleMessage("Conectar"),
     "connection": MessageLookupByLibrary.simpleMessage("Conexión"),
     "connection_cannot_be_established": MessageLookupByLibrary.simpleMessage(
@@ -241,9 +244,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "delete_account": MessageLookupByLibrary.simpleMessage("Eliminar cuenta"),
     "delete_account_confirm": MessageLookupByLibrary.simpleMessage(
       "¿Está seguro que desea eliminar su cuenta?",
-    ),
-    "desea_go_out": MessageLookupByLibrary.simpleMessage(
-      "¿Desea salir de la aplicación?",
     ),
     "digits": MessageLookupByLibrary.simpleMessage("Digítos"),
     "discharge_date": MessageLookupByLibrary.simpleMessage("Fecha de alta"),

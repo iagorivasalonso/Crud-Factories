@@ -2829,10 +2829,10 @@ class S {
   }
 
   /// `¿Desea salir de la aplicación?`
-  String get desea_go_out {
+  String get confirm_exit_application {
     return Intl.message(
       '¿Desea salir de la aplicación?',
-      name: 'desea_go_out',
+      name: 'confirm_exit_application',
       desc: '',
       args: [],
     );
