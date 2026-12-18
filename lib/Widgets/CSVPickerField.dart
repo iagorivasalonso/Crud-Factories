@@ -1,5 +1,6 @@
 
 import 'package:crud_factories/Backend/Providers/RoutesProvider.dart' show RoutesProvider;
+import 'package:crud_factories/Functions/isNotAndroid.dart' show isNotMobile;
 import 'package:crud_factories/Widgets/textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -39,17 +40,23 @@ class CSVPickerField extends StatelessWidget {
       automatic: automatic,
     );
 
-    final button = materialButton(
-      nameAction: actionName,
-      function: () async => await function(),
+    final button = Padding(
+      padding: EdgeInsets.only(
+          top: isNotMobile() ? 15 : 5
+      ),
+      child: materialButton(
+        nameAction: actionName,
+        function: () async => await function(),
+      ),
     );
 
 
-    if (width < 400){
+    if (!isNotMobile()){
           return Column(
-             crossAxisAlignment: CrossAxisAlignment.stretch,
+             crossAxisAlignment: CrossAxisAlignment.center,
              children: [
                 field,
+               //const SizedBox(height: 8),
                 Align(
                    alignment: Alignment.centerRight,
                    child: button,
