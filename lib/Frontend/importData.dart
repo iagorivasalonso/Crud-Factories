@@ -147,51 +147,70 @@ class _NewImportState extends State<NewImport> {
 
     final provaiderImport = context.read<ImportProvaider>();
 
-      return SizedBox(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top:10.0,bottom: 30.0),
-              child: Row(
-                children: [
-                  Text(S.of(context).Import_data_in_CSV_format)
-                ] ,
-              ),
+    final screenWidth = MediaQuery.of(context).size.width;
+      return Align(
+        alignment: Alignment.topLeft,
+        child: Padding(
+            padding:  EdgeInsets.symmetric(
+                horizontal: isNotMobile() ? 0 : 15,
+                vertical : 10
             ),
-
-            SizedBox(
-              width: 700,
-              child: CSVPickerField(
-                controller: controllerImportPicker,
-                campName: S.of(context).route,
-                actionName: S.of(context).examine,
-                function: () => provaiderImport.pickFile(context, controllerImportPicker),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top:10.0,bottom: 30.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(S.of(context).Import_data_in_CSV_format,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,),
+                    )
+                  ] ,
+                ),
               ),
-            ),
+              SizedBox(
+                width: isNotMobile() ? 600 : double.infinity,
+                child: CSVPickerField(
+                  controller: controllerImportPicker,
+                  campName: S.of(context).route,
+                  actionName: S.of(context).examine,
+                  function: () => provaiderImport.pickFile(context, controllerImportPicker),
+                ),
+              ),
 
-            Padding(
-              padding: const EdgeInsets.only(left: 450.0, top: 260.0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  materialButton(
-                      nameAction: S.of(context).import_data,
-                      function: () => _onSaveList(context)
+              Padding(
+                padding: EdgeInsets.only(
+                  left: isNotMobile() ? 500 : 0,
+                  top: isNotMobile() ? 150 : 180,
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Row(
+                    mainAxisAlignment: isNotMobile()
+                        ? MainAxisAlignment.start
+                        : MainAxisAlignment.center,
+                    children: [
+                      materialButton(
+                        nameAction: "action",
+                        function: () => null,
+                      ),
+                      if(screenWidth > 210)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: materialButton(
+                          nameAction: "action2",
+                          function: () => null,
+                        ),
+                      ),
+                    ],
                   ),
-
-                  Padding(
-                    padding: const EdgeInsets.only(left: 20.0),
-                    child: materialButton(
-                        nameAction:S.of(context).delete,
-                        function: () => _onClear(context)
-
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
-        ),
+        ]
+      ),
+    ),
       );
   }
   Future<void> _onSaveList(BuildContext context) async {
