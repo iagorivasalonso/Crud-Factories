@@ -83,7 +83,7 @@ Widget defaultTextfield({
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: 10,
-        vertical: 20,
+        vertical: 2,
       ),
       child: field,
     );
