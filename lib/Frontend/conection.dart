@@ -209,133 +209,169 @@ class _conectionState extends State<conection> {
       }) {
 
     final provider = context.read<ConnectionProvider>();
-    return Container(
-      constraints: BoxConstraints(
-        minWidth: MediaQuery.of(context).size.width,
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+          horizontal: isNotMobile() ? 0 : 15,
+          vertical : isNotMobile() ? 0 : 10
       ),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: SizedBox(
-          width: 850,
-          child: Column(
-            children: [
-              layoutVariant(items: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 30.0, top: 30.0),
-                  child: SizedBox(
-                    width: 700,
-                    height: 40,
-                    child: GenericDropdown<Conection>(
-                      items: dropdownConnections,
-                      camp: S.of(context).select,
-                      selectedItem: selectedForDropdown,
-                      hint: S.of(context).new_Female,
-                      itemLabel: (connection) => connection.database,
-                      onChanged: (c) {
-                        if (c == null) return;
+      child: Container(
+        constraints: BoxConstraints(
+          minWidth: MediaQuery.of(context).size.width,
+        ),
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: isNotMobile() ? 950 : double.infinity,
+          //  height: 800,
+            child: Column(
+              children: [
+                if(screenWidth > 178)
+                layoutVariant(items: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 30.0, top: 30.0),
+                    child: SizedBox(
+                      width: isNotMobile() ? 700 : 400,
+                      height:isNotMobile() ? 40 :  95,
+                      child: GenericDropdown<Conection>(
+                        items: dropdownConnections,
+                        camp: S.of(context).select,
+                        selectedItem: selectedForDropdown,
+                        hint: S.of(context).new_Female,
+                        itemLabel: (connection) => connection.database,
+                        onChanged: (c) {
+                          if (c == null) return;
 
-                        provider.select(c);
+                          provider.select(c);
 
-                        _loadConection(c, provider);
-                      },
+                          _loadConection(c, provider);
+                        },
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 30.0),
-                  child: materialButton(
-                      nameAction: provider.editButtonLabel(context),
-                      function: () {
-                        final ok = provider.toggleEditMode();
 
-                        if (!ok) {
-                          String message =
-                              S.of(context).not_connected_to_any_database;
-                          error(context, message);
-                        }
-                      }),
-                ),
-              ]),
-              Padding(
-                padding: const EdgeInsets.only(top: 20.0),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: SizedBox(
-                    width: 350,
-                    child: defaultTextfield(
-                      context: context,
-                      nameCamp: S.of(context).data_base,
-                      controllerCamp: controlerConex.namebd,
-                      campEdit: selected == null ||
-                          provider.viewMode == ConnectionViewMode.editing,
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 20.0),
-                child: layoutVariant(items: [
-                  Expanded(
-                    child: defaultTextfield(
-                      context: context,
-                      nameCamp: S.of(context).host,
-                      controllerCamp: controlerConex.hostbd,
-                      campEdit: selected == null ||
-                          provider.viewMode == ConnectionViewMode.editing,
-                    ),
-                  ),
-                  Expanded(
-                    child: defaultTextfield(
-                      context: context,
-                      nameCamp: S.of(context).port,
-                      controllerCamp: controlerConex.portbd,
-                      campEdit: selected == null ||
-                          provider.viewMode == ConnectionViewMode.editing,
-                    ),
-                  ),
-                ]),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 20.0),
-                child: layoutVariant(items: [
-                  Expanded(
-                    child: defaultTextfield(
-                      context: context,
-                      nameCamp: S.of(context).user,
-                      controllerCamp: controlerConex.userbd,
-                      campEdit: selected == null ||
-                          provider.viewMode == ConnectionViewMode.editing,
-                    ),
-                  ),
-                  Expanded(
-                    child: textfieldPassword(
-                      nameCamp: S.of(context).password,
-                      context: context,
-                      controllerCamp: controlerConex.passbd,
-                      campEdit: selected == null ||
-                          provider.viewMode == ConnectionViewMode.editing,
-                    ),
-                  ),
-                ]),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 620.0, top: 80.0),
-                child: layoutVariant(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  items: [
-                    materialButton(
-                        nameAction: provider.action1Label(context),
-                        function: () => _handleAction1(context)),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20.0),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding:  EdgeInsets.only(
+                          top: isNotMobile()? 30.0 : 5.0,
+                          bottom: isNotMobile() ? 0 : 30.0
+                      ),
                       child: materialButton(
-                          nameAction: provider.action2Label(context),
-                          function: () => _handleAction2(context)),
+                          nameAction: provider.editButtonLabel(context),
+                          function: () {
+                            final ok = provider.toggleEditMode();
+
+                            if (!ok) {
+                              String message =
+                                  S.of(context).not_connected_to_any_database;
+                              error(context, message);
+                            }
+                          }),
                     ),
-                  ],
+                  ),
+                ]),
+                Padding(
+                  padding: const EdgeInsets.only(top: 20.0),
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: SizedBox(
+                      width: isNotMobile() ? 350 : double.infinity,
+                      child: defaultTextfield(
+                        context: context,
+                        nameCamp: S.of(context).data_base,
+                        controllerCamp: controlerConex.namebd,
+                        campEdit: selected == null ||
+                            provider.viewMode == ConnectionViewMode.editing,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: const EdgeInsets.only(top: 20.0),
+                  child: layoutVariant(items: [
+                    Expanded(
+                      child: defaultTextfield(
+                        context: context,
+                        nameCamp: S.of(context).host,
+                        controllerCamp: controlerConex.hostbd,
+                        campEdit: selected == null ||
+                            provider.viewMode == ConnectionViewMode.editing,
+                      ),
+                    ),
+                    const SizedBox(height: 20, width: 80,),
+                    Expanded(
+                      child: defaultTextfield(
+                        context: context,
+                        nameCamp: S.of(context).port,
+                        controllerCamp: controlerConex.portbd,
+                        campEdit: selected == null ||
+                            provider.viewMode == ConnectionViewMode.editing,
+                      ),
+                    ),
+                  ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 20.0),
+                  child: layoutVariant(
+                      items: [
+                        Expanded(
+                          child: defaultTextfield(
+                            context: context,
+                            nameCamp: S.of(context).user,
+                            controllerCamp: controlerConex.userbd,
+                            campEdit: selected == null ||
+                                provider.viewMode == ConnectionViewMode.editing,
+                          ),
+                        ),
+                        const SizedBox(width: 80,),
+                        Expanded(
+                          child: textfieldPassword(
+                            nameCamp: S.of(context).password,
+                            context: context,
+                            controllerCamp: controlerConex.passbd,
+                            campEdit: selected == null ||
+                                provider.viewMode == ConnectionViewMode.editing,
+                          ),
+                        ),
+                      ]
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: Row(
+                    mainAxisAlignment: isNotMobile()
+                        ? MainAxisAlignment.start
+                        : MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(
+                          left: isNotMobile() ? 620 : 0,
+                          top: isNotMobile() ? 80 : 30,
+                        ),
+                        child: Row(
+                          children: [
+                            materialButton(
+                              nameAction: provider.action1Label(context),
+                              function: () => _handleAction1(context),
+                            ),
+                            if(screenWidth > 208)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 18),
+                              child: materialButton(
+                                nameAction: provider.action2Label(context),
+                                function: () => _handleAction2(context),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),
