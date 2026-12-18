@@ -278,7 +278,7 @@ class _FactoryFromPageState extends State<FactoryFromPage> {
     return Padding(
       padding: EdgeInsets.symmetric(
           horizontal: isNotMobile() ? 0: 15,
-          vertical : 10
+          vertical : isNotMobile() ? 10: 55,
       ),
       child: Container(
         constraints: BoxConstraints(

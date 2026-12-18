@@ -319,8 +319,8 @@ class _SendFromPageState extends State<SendFromPage> {
 
     return Padding(
       padding:  EdgeInsets.symmetric(
-          horizontal: isNotMobile() ? 0 : 35,
-          vertical : 10
+        horizontal: isNotMobile() ? 0: 15,
+        vertical : isNotMobile() ? 10: 55,
       ),
       child: Container(
            constraints: BoxConstraints(

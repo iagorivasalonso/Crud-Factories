@@ -210,8 +210,8 @@ class _MailFormPageState extends State<MailFormPage> {
       alignment: Alignment.topLeft,
       child: Padding(
         padding:  EdgeInsets.symmetric(
-           horizontal: isNotMobile() ? 0 : 15,
-           vertical : 10
+          horizontal: isNotMobile() ? 0: 15,
+          vertical : isNotMobile() ? 10: 55,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
