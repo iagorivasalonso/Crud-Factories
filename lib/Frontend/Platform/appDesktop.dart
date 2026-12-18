@@ -174,6 +174,7 @@ class _appDesktopState extends State<appDesktop> {
                                     switch(result)
                                     {
                                       case MenuActionResult.show:
+                                        context.read<LineSendProvider>().clearSelectedShipment();
                                         context.read<NavigationProvider>().go(AppView.createShipment);
                                        break;
                                       case MenuActionResult.create:
