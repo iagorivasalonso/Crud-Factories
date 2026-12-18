@@ -277,7 +277,8 @@ class _FactoryFromPageState extends State<FactoryFromPage> {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-          horizontal: isNotMobile() ? 0: 15
+          horizontal: isNotMobile() ? 0: 15,
+          vertical : 10
       ),
       child: Container(
         constraints: BoxConstraints(
@@ -547,10 +548,6 @@ class _FactoryFromPageState extends State<FactoryFromPage> {
               height: 170,
               child: Container(
                 width: 250,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey),
-                  borderRadius: BorderRadius.circular(4),
-                ),
                 child: ContactList(
                   contacsCurrent:employees,
                   selected: selectedEmployee,
