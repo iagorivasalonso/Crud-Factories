@@ -193,15 +193,15 @@ class _NewImportState extends State<NewImport> {
                         : MainAxisAlignment.center,
                     children: [
                       materialButton(
-                        nameAction: "action",
-                        function: () => null,
+                          nameAction: S.of(context).import_data,
+                          function: () => _onSaveList(context)
                       ),
                       if(screenWidth > 210)
                       Padding(
                         padding: const EdgeInsets.only(left: 20),
                         child: materialButton(
-                          nameAction: "action2",
-                          function: () => null,
+                            nameAction:S.of(context).delete,
+                            function: () => _onClear(context)
                         ),
                       ),
                     ],
